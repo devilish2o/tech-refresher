@@ -28,6 +28,11 @@ You will practise:
 | 15–25 min | Simulate four actions and interpret the decisions |
 | 25–30 min | Complete the self-check and checkpoint |
 
+## Official documentation
+
+- [Manage AWS accounts with IAM Identity Center permission sets](https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetsconcept.html) — how permission sets map to IAM roles in target accounts.
+- [AWS CLI v2: simulate-custom-policy](https://docs.aws.amazon.com/cli/latest/reference/iam/simulate-custom-policy.html) — parameters, simulator behaviour and returned Allow/Deny decisions.
+
 ## 1. The IAM model you need operationally
 
 ### Workforce identity: prefer IAM Identity Center
