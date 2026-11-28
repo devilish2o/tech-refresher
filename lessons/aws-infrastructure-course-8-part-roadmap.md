@@ -35,7 +35,7 @@ Topics: root user versus IAM Identity Center identity, MFA and permission sets; 
 
 Topics: IAM users, groups, roles, trust and permission policies; identity-based versus resource-based policies; managed versus inline policies; least privilege, explicit deny, permission boundaries and SCPs; STS temporary credentials, IAM Identity Center profiles and role assumption; Policy Simulator and IAM Access Analyzer.
 
-**Practical:** Inspect the current identity and existing access safely; validate the prefix-scoped S3 policy from Lesson 014 using a simulator or offline test matrix. Do not grant administrator access or create long-lived keys.
+**Practical:** Inspect the existing IAM Identity Center permission-set assignment and generated role read-only; distinguish role trust from role permissions; create a local EC2 operations policy and simulate Describe/Start/Stop/Terminate decisions. Do not attach policies, modify identities, grant administrator access or create long-lived keys.
 
 ### Lesson 018 — VPC networking from first principles
 **Objective:** Understand and design AWS network connectivity.
