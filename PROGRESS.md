@@ -13,7 +13,7 @@ Update this file after each session. Keep entries brief and record concrete evid
 - Lesson 013: delivered (2026-11-24); completion checkpoint pending.
 - Lesson 014: delivered (2026-11-25); completion checkpoint pending. AWS supplementary lesson: IAM policy evaluation; supports AWS course Lesson 017.
 - Lesson 015: delivered (2026-11-26); completion checkpoint pending. AWS supplementary lesson: CloudTrail triage; supports AWS course Lesson 022.
-- AWS foundations course: accepted by user; Lesson 016 delivered (2026-11-27); completion pending user checkpoint. Lessons 017–023 remain planned. User already has an AWS account; do not ask them to create a new account.
+- AWS foundations course: accepted by user; Lesson 016 delivered (2026-11-27) and Lesson 017 delivered (2026-11-28); both completion checkpoints are pending. Lessons 018–023 remain planned. User already has an AWS account; do not ask them to create a new account.
 
 ## Completed sessions
 
@@ -57,6 +57,7 @@ Update this file after each session. Keep entries brief and record concrete evid
 | 014 | AWS IAM policy evaluation and least-privilege S3 access | Delivered (2026-11-25); completion pending; supplementary to AWS course Lesson 017 |
 | 015 | AWS CloudTrail S3 data-event triage and AccessDenied diagnosis | Delivered (2026-11-26); completion pending; supplementary to AWS course Lesson 022 |
 | 016 | AWS account access, console, CLI and cost guardrails | Delivered (2026-11-27); completion pending user checkpoint |
+| 017 | AWS IAM administration: identities, role trust and permission simulation | Delivered (2026-11-28); completion pending user checkpoint; read-only Identity Center inspection and custom-policy simulation |
 | 017 | AWS IAM administration and permissions | Planned — builds on Lesson 014 |
 | 018 | AWS VPC networking from first principles | Planned |
 | 019 | AWS EC2 Linux compute and lifecycle | Planned |
@@ -67,7 +68,7 @@ Update this file after each session. Keep entries brief and record concrete evid
 
 ## Topics to revisit
 
-- [ ] AWS foundations course Lessons 016–023 (Lesson 016 delivered; completion pending)
+- [ ] AWS foundations course Lessons 016–023 (Lessons 016–017 delivered; both completion checkpoints pending)
 - [ ] Jenkins pipelines and shared libraries
 - [ ] Java WAR build and environment promotion
 - [ ] Python automation and API resilience
@@ -81,7 +82,7 @@ Update this file after each session. Keep entries brief and record concrete evid
 
 ## Scheduling guidance
 
-- Continue the accepted AWS foundations sequence at Lesson 016. Do not restart at account registration: the user already has an AWS account.
+- Continue the accepted AWS foundations sequence at Lesson 018. Lessons 016–017 are delivered; completion remains pending until the user reports their checkpoints. Do not restart at account registration: the user already has an AWS account.
 - Give AWS increased weight across the rotation, pairing lessons with Terraform, IAM/security, networking, observability and CI/CD where useful.
 - Every AWS command-based lesson must include aligned PowerShell and Linux Bash commands, prerequisites, expected output and platform-specific differences.
 - Prefer free/local simulations or read-only inspection. Identify cost-bearing AWS resources and cleanup steps. Do not create paid resources without explicit user approval.
