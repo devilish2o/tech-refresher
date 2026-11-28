@@ -34,6 +34,7 @@ Core rotation: Jenkins and CI/CD; Java WAR builds with Maven/Ant; Python automat
 - [Lesson 014 — AWS IAM policy evaluation and least-privilege S3 access](lessons/lesson-014-aws-iam-policy-evaluation.md) — draft a prefix-scoped read-only policy, validate JSON locally and simulate Allow/Deny outcomes without creating AWS resources.
 - [Lesson 015 — AWS CloudTrail incident triage](lessons/lesson-015-aws-cloudtrail-incident-triage.md) — parse synthetic S3 data events, correlate assumed-role failures and distinguish Event history from data-event logging.
 - [Lesson 016 — AWS account access, console, CLI and cost guardrails](lessons/lesson-016-aws-account-access-console-cli.md) — securely access the existing account, verify AWS CLI v2 and STS identity, and inspect billing without provisioning resources.
+- [Lesson 017 — AWS IAM administration: identities, role trust and permission simulation](lessons/lesson-017-aws-iam-administration-permissions.md) — inspect Identity Center access, separate role trust from permissions, and simulate four EC2 authorization outcomes without changing AWS resources.
 
 ## Repository map
 
