@@ -27,7 +27,6 @@ Trace the network path for a hypothetical workload in an existing VPC. Practise 
 1. [AWS VPC — Subnet route tables](https://docs.aws.amazon.com/vpc/latest/userguide/subnet-route-tables.html) — route-table associations, main route table and route selection.
 2. [AWS VPC — Compare security groups and network ACLs](https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html#VPC_Security) — stateful versus stateless filtering and control layers.
 
-Useful exact reference for route selection: [How route priority works (longest-prefix match)](https://docs.aws.amazon.com/vpc/latest/userguide/route-tables-priority.html).
 
 ## 1. The packet path — the operational model
 
