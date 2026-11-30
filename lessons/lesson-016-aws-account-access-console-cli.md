@@ -3,7 +3,7 @@
 **Domain:** AWS foundations  
 **Duration:** 30 minutes  
 **Audience:** Senior DevOps / infrastructure engineer refreshing AWS administration.  
-**Status:** In progress; account-specific practical work recorded 2026-11-30; final learner review pending.  
+**Status:** Completed by learner confirmation on 2026-11-30. Root-account MFA and IAM Identity Center MFA enforcement remain separate security follow-up checks.  
 **Safety:** Existing account only. This lesson is read-only; do not create cloud resources or access keys.
 
 ## Objective
@@ -364,6 +364,6 @@ The following records the learner's observed results. Account numbers, organizat
 - [x] USD 5 monthly budget created.
 - [x] Four budget notification rules and email subscriber verified.
 - [ ] Root-account MFA status independently verified through an available root security interface.
-- [ ] Learner reviews this consolidated record and explicitly confirms Lesson 016 completion.
+- [x] Learner reviewed the consolidated record and explicitly confirmed Lesson 016 completion on 2026-11-30.
 
-**Do not mark Lesson 016 complete until the learner confirms the checkpoint. Lessons 017 and 018 are separate future lessons and must not be treated as started by this account-access work.**
+**Lesson 016 was marked complete following the learner's explicit confirmation on 2026-11-30. Root-account MFA and IAM Identity Center MFA enforcement remain unverified and should be checked when the account's supported security interface is available. This follow-up does not erase the completed work recorded above. Lesson 017 is the next separate lesson; Lesson 018 remains not started.**
