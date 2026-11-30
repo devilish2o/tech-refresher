@@ -13,7 +13,7 @@ Update this file after each session. Keep entries brief and record concrete evid
 - Lesson 013: delivered (2026-11-24); completion checkpoint pending.
 - Lesson 014: delivered (2026-11-25); completion checkpoint pending. AWS supplementary lesson: IAM policy evaluation; supports AWS course Lesson 017.
 - Lesson 015: delivered (2026-11-26); completion checkpoint pending. AWS supplementary lesson: CloudTrail triage; supports AWS course Lesson 022.
-- AWS foundations course: Lesson 016 completed by learner confirmation on 2026-11-30. Root-account MFA and IAM Identity Center MFA enforcement remain unverified follow-up security checks, not evidence that the completed CLI/account/cost-guardrail exercises were not done. Lesson 017 is the next lesson and begins now; Lesson 018 remains not started. Lessons 019–023 remain planned. User already has an AWS account; do not ask them to create a new account.
+- AWS foundations course: Lesson 016 completed by learner confirmation on 2026-11-30. Root-account MFA and IAM Identity Center MFA enforcement remain unverified follow-up security checks, not evidence that the completed CLI/account/cost-guardrail exercises were not done. Lesson 017 is in progress from 2026-11-30; Lesson 018 remains not started. Lessons 019–023 remain planned. User already has an AWS account; do not ask them to create a new account.
 
 ## Completed session — Lesson 016
 
@@ -29,6 +29,12 @@ Evidence collected:
 - Two Builder ID MFA devices are registered. IAM Identity Center MFA enforcement and root MFA remain unverified; retain these as security follow-up checks.
 - Do not record account IDs, ARNs, session IDs, organization identifiers, SCP identifiers or personal email addresses in this public repository.
 - Learner explicitly confirmed Lesson 016 completion on 2026-11-30.
+
+## Current active session — Lesson 017
+
+**AWS IAM administration: identities, role trust and permission simulation — in progress (2026-11-30).**
+
+Lesson delivered; learner has not yet reported execution. Planned work is read-only inspection, local JSON policy validation and IAM policy simulation only. No identity, role, policy or AWS resource changes.
 
 ## Completed sessions
 
@@ -72,7 +78,7 @@ Evidence collected:
 | 014 | AWS IAM policy evaluation and least-privilege S3 access | Delivered (2026-11-25); completion pending; supplementary to AWS course Lesson 017 |
 | 015 | AWS CloudTrail S3 data-event triage and AccessDenied diagnosis | Delivered (2026-11-26); completion pending; supplementary to AWS course Lesson 022 |
 | 016 | AWS account access, console, CLI and cost guardrails | Completed by learner confirmation (2026-11-30); CLI/STS, IAM and Organizations read-only discovery, Cost Explorer, USD 5 budget and four alert rules verified; root MFA and Identity Center MFA remain security follow-up items |
-| 017 | AWS IAM administration: identities, role trust and permission simulation | Next lesson; begins 2026-11-30 |
+| 017 | AWS IAM administration: identities, role trust and permission simulation | In progress (delivered 2026-11-28; started 2026-11-30); completion pending |
 | 018 | AWS VPC networking: trace a packet through the VPC | Not started; follows Lesson 017 |
 | 019 | AWS EC2 Linux compute and lifecycle | Planned |
 | 020 | AWS storage: S3, EBS and EFS | Planned |
@@ -82,7 +88,7 @@ Evidence collected:
 
 ## Topics to revisit
 
-- [ ] AWS foundations course Lessons 016–023 (Lesson 016 completed; Lesson 017 next; Lesson 018 not started)
+- [ ] AWS foundations course Lessons 016–023 (Lesson 016 completed; Lesson 017 in progress; Lesson 018 not started)
 - [ ] Jenkins pipelines and shared libraries
 - [ ] Java WAR build and environment promotion
 - [ ] Python automation and API resilience
@@ -96,7 +102,7 @@ Evidence collected:
 
 ## Scheduling guidance
 
-- Lesson 016 was confirmed complete by the learner on 2026-11-30. Begin Lesson 017 next; Lesson 018 follows Lesson 017. Keep root MFA and IAM Identity Center MFA enforcement as explicit security follow-up checks. Do not skip ahead or treat delivered documentation as learner completion. Do not skip ahead or treat delivered documentation as learner completion. Do not restart at account registration: the user already has an AWS account.
+- Lesson 016 was confirmed complete by the learner on 2026-11-30. Lesson 017 is now in progress; Lesson 018 follows only after Lesson 017 completion. Keep root MFA and IAM Identity Center MFA enforcement as explicit security follow-up checks. Do not skip ahead or treat delivered documentation as learner completion. Do not skip ahead or treat delivered documentation as learner completion. Do not restart at account registration: the user already has an AWS account.
 - Give AWS increased weight across the rotation, pairing lessons with Terraform, IAM/security, networking, observability and CI/CD where useful.
 - Every AWS command-based lesson must include aligned PowerShell and Linux Bash commands, prerequisites, expected output and platform-specific differences.
 - Prefer free/local simulations or read-only inspection. Identify cost-bearing AWS resources and cleanup steps. Do not create paid resources without explicit user approval.
