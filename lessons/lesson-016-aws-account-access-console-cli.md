@@ -3,7 +3,7 @@
 **Domain:** AWS foundations  
 **Duration:** 30 minutes  
 **Audience:** Senior DevOps / infrastructure engineer refreshing AWS administration.  
-**Status:** Delivered; completion pending user confirmation.  
+**Status:** In progress; account-specific practical work recorded 2026-11-30; final learner review pending.  
 **Safety:** Existing account only. This lesson is read-only; do not create cloud resources or access keys.
 
 ## Objective
@@ -74,7 +74,7 @@ Explore these console areas without changing anything:
 | CloudWatch | Metrics, logs and alarms |
 | Billing and Cost Management | Spending visibility |
 
-Select **Canada (Central), `ca-central-1`** in the Region selector for future exercises unless a lesson states otherwise.
+For this account, the home/default Region is **US East (Ohio), `us-east-2`**. The learner set the AWS CLI default to `us-east-2`. Do not switch Regions merely because the learner is located in Canada; use the account's home Region unless a service or exercise explicitly requires another Region.
 
 A Region is a geographical AWS location. Many resources are regional; some services and resources are global. Changing the console's Region selector does not move resources or change their Region.
 
@@ -138,7 +138,7 @@ Follow the prompts using values supplied by your organisation:
 - SSO start URL: organisation's access portal URL
 - SSO Region: the Region where Identity Center is configured
 - Select the authorised account and permission set
-- CLI default Region: `ca-central-1`
+- CLI default Region: `us-east-2` for this learning account
 - Output format: `json`
 - Profile name: `aws-learning`
 
@@ -151,7 +151,7 @@ aws sso login --profile aws-learning
 Verify:
 
 ```bash
-aws sts get-caller-identity --profile aws-learning --region ca-central-1
+aws sts get-caller-identity --profile aws-learning --region us-east-2
 ```
 
 ### Option B — Browser-based `aws login`
@@ -165,8 +165,8 @@ aws --version
 If the account and CLI version support this method, follow the current [AWS CLI sign-in documentation](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sign-in.html). The basic flow is:
 
 ```bash
-aws login --region ca-central-1
-aws sts get-caller-identity --region ca-central-1
+aws login
+aws sts get-caller-identity --region us-east-2
 ```
 
 For a root-user session, remember that CLI calls retain root-level authority. Use only for this short read-only identity check, then end the session:
@@ -280,7 +280,7 @@ STS identity check: Passed / Not completed
 Root MFA: Enabled / Already enabled / Needs attention
 ```
 
-**Status:** Delivered; completion remains pending the learner's report.
+**Status:** In progress; account-specific evidence is recorded below. The learner must review the consolidated record and explicitly confirm completion.
 
 ## Official references
 
@@ -304,3 +304,66 @@ Think of AWS as a huge building with thousands of rooms:
 - Billing tells you what the building is costing you.
 
 Today we check that you have the right key, know which building you are controlling, and can see what it costs. We do not build anything yet.
+
+
+## Account-specific practical record — 2026-11-30
+
+The following records the learner's observed results. Account numbers, organization IDs, session identifiers, email addresses and SCP identifiers are intentionally omitted from this public repository.
+
+### Authentication and CLI
+
+- AWS CLI v2 browser-based sign-in using `aws login` completed successfully.
+- The CLI prompted to change the default Region from `us-east-1` to the account home Region `us-east-2`; the learner accepted.
+- `aws configure get region` returned `us-east-2`.
+- `aws sts get-caller-identity` succeeded and returned an assumed-role identity for `AccountFullAccessRole`.
+- `aws ec2 describe-regions --region us-east-2` succeeded and returned 17 Regions.
+- `aws s3 ls` completed without error and returned no bucket entries.
+- Do not publish the raw STS response: it contains account and session identifiers.
+
+### IAM and account structure
+
+- `aws iam get-account-summary` succeeded. It reported 0 IAM users, 0 groups, 10 roles, 0 customer-managed policies, 0 IAM MFA devices in use, `AccountMFAEnabled: 0`, and `AccountPasswordPresent: 0`.
+- Important interpretation: IAM account-summary MFA fields do **not** report Builder ID MFA registration. The learner registered two MFA devices for Builder ID; this does not prove IAM Identity Center MFA enforcement or root MFA status.
+- `AccountFullAccessRole` has the AWS-managed `AdministratorAccess` policy attached and no inline policies. Its trust policy allows the AWS service principal `account-access.amazonaws.com` to call `sts:AssumeRole` and `sts:SetContext`. Maximum session duration is 12 hours; no permissions boundary was reported.
+- The role name and trust details describe the observed account-access arrangement; they do not establish every internal authentication step or prove IAM Identity Center is the sign-in authority.
+
+### AWS Organizations and restrictions
+
+- `aws organizations describe-organization` succeeded. The account is in an AWS Organization with all features enabled and Service Control Policies enabled.
+- `aws organizations list-parents` was denied for lack of permission.
+- `aws account get-alternate-contact --alternate-contact-type SECURITY` was denied by an explicit Service Control Policy.
+- Lesson: an IAM role can have the AWS-managed `AdministratorAccess` policy and still be restricted by an Organizations SCP. An SCP limits maximum available permissions; it does not grant permissions.
+- Do not attempt to bypass or remove the SCP. Continue learning using permitted read-only operations and local simulations.
+
+### MFA and Identity Center caveats
+
+- Two MFA devices were registered for AWS Builder ID on 2026-11-30.
+- The IAM Identity Center console path prompted the learner to upgrade the account to access advanced features. No upgrade was made.
+- No SSO Start URL was obtained; do not invent one or configure `aws configure sso` with the Builder ID URL.
+- IAM Identity Center MFA enforcement remains unverified.
+- The IAM account-summary result `AccountMFAEnabled: 0` is a reason to verify root-account security through the account's supported root sign-in/security interface, but it is not sufficient on its own to conclude that Builder ID MFA is absent or that the root sign-in path is currently usable.
+- Do not activate advanced features or change account controls just to complete this lesson.
+
+### Billing and cost guardrails
+
+- Cost Explorer query for 2026-11-01 through 2026-12-01 returned an estimated November unblended cost of USD 0.00 at the time checked.
+- A monthly COST budget named `Learning-Account-Monthly-Limit` was created with a USD 5.00 limit.
+- Four notification rules were verified: actual cost at 50%, 80%, and 100%, plus forecasted cost at 100%.
+- The email subscriber was verified successfully. The actual email address is intentionally not stored in this public lesson.
+- AWS Budgets API calls were made in `us-east-1`; the account's CLI default/home Region remains `us-east-2`. This is a service endpoint/Region distinction, not a change to the account home Region.
+- Budget notifications are alerts, not hard spending caps. Billing data can be delayed; check resource usage and clean up after labs.
+
+### Lesson 016 completion evidence
+
+- [x] Existing AWS account accessed.
+- [x] AWS CLI v2 sign-in and STS caller identity verified.
+- [x] CLI default Region verified as `us-east-2`.
+- [x] IAM role and attached policy inspected read-only.
+- [x] Organizations and SCP restrictions identified without attempting changes.
+- [x] Cost Explorer inspected.
+- [x] USD 5 monthly budget created.
+- [x] Four budget notification rules and email subscriber verified.
+- [ ] Root-account MFA status independently verified through an available root security interface.
+- [ ] Learner reviews this consolidated record and explicitly confirms Lesson 016 completion.
+
+**Do not mark Lesson 016 complete until the learner confirms the checkpoint. Lessons 017 and 018 are separate future lessons and must not be treated as started by this account-access work.**
