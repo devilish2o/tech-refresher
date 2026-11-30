@@ -2,7 +2,7 @@
 
 **Domain:** AWS identity and access management  
 **Duration:** 30 minutes  
-**Status:** Delivered 2026-11-28; completion checkpoint pending
+**Status:** In progress from 2026-11-30; completion checkpoint pending
 
 ## Objective
 
