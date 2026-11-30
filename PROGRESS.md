@@ -13,7 +13,22 @@ Update this file after each session. Keep entries brief and record concrete evid
 - Lesson 013: delivered (2026-11-24); completion checkpoint pending.
 - Lesson 014: delivered (2026-11-25); completion checkpoint pending. AWS supplementary lesson: IAM policy evaluation; supports AWS course Lesson 017.
 - Lesson 015: delivered (2026-11-26); completion checkpoint pending. AWS supplementary lesson: CloudTrail triage; supports AWS course Lesson 022.
-- AWS foundations course: accepted by user; Lessons 016 (2026-11-27), 017 (2026-11-28) and 018 (2026-11-29) delivered; all three completion checkpoints are pending. Lessons 019–023 remain planned. User already has an AWS account; do not ask them to create a new account.
+- AWS foundations course: Lesson 016 is currently in progress. On 2026-11-30 the learner completed AWS CLI browser sign-in, STS identity verification, read-only IAM/Organizations discovery, Cost Explorer inspection, and creation/verification of a USD 5 monthly budget with four alerts and an email subscriber. Root MFA and IAM Identity Center MFA enforcement remain unverified; learner review/confirmation is pending. Lessons 017–018 have not been started. Lessons 019–023 remain planned. User already has an AWS account; do not ask them to create a new account.
+
+## Current active session — Lesson 016
+
+**AWS account access, console, CLI and cost guardrails — in progress (2026-11-30).**
+
+Evidence collected:
+- Browser-based AWS CLI sign-in succeeded; STS returned an assumed-role identity.
+- Default CLI Region is `us-east-2`; EC2 regional discovery succeeded.
+- Read-only IAM inspection found the account-access role and AWS-managed AdministratorAccess attachment.
+- AWS Organizations is enabled with SCPs; one account-management API call was explicitly denied by an SCP.
+- Cost Explorer reported estimated November cost of USD 0.00 at the time checked.
+- Created a USD 5 monthly budget; verified actual thresholds at 50%, 80%, 100%, forecast threshold at 100%, and an email subscriber.
+- Two Builder ID MFA devices are registered. IAM Identity Center MFA enforcement and root MFA remain unverified.
+- Do not record account IDs, ARNs, session IDs, organization identifiers, SCP identifiers or personal email addresses in this public repository.
+- Lesson 016 remains in progress pending learner review and explicit completion confirmation.
 
 ## Completed sessions
 
@@ -56,9 +71,9 @@ Update this file after each session. Keep entries brief and record concrete evid
 | 013 | Apache Ant Java WAR packaging | Delivered (2026-11-24); completion pending |
 | 014 | AWS IAM policy evaluation and least-privilege S3 access | Delivered (2026-11-25); completion pending; supplementary to AWS course Lesson 017 |
 | 015 | AWS CloudTrail S3 data-event triage and AccessDenied diagnosis | Delivered (2026-11-26); completion pending; supplementary to AWS course Lesson 022 |
-| 016 | AWS account access, console, CLI and cost guardrails | Delivered (2026-11-27); completion pending user checkpoint |
-| 017 | AWS IAM administration: identities, role trust and permission simulation | Delivered (2026-11-28); completion pending user checkpoint; read-only Identity Center inspection and custom-policy simulation |
-| 018 | AWS VPC networking: trace a packet through the VPC | Delivered (2026-11-29); completion pending; read-only VPC/subnet/route/SG/NACL inspection and two-AZ paper design |
+| 016 | AWS account access, console, CLI and cost guardrails | In progress (2026-11-30); CLI/STS, IAM and Organizations read-only discovery, Cost Explorer, USD 5 budget and four alert rules verified; root MFA and Identity Center MFA remain unverified; learner review pending |
+| 017 | AWS IAM administration: identities, role trust and permission simulation | Not started; scheduled after Lesson 016 is reviewed and completed |
+| 018 | AWS VPC networking: trace a packet through the VPC | Not started; follows Lesson 017 |
 | 019 | AWS EC2 Linux compute and lifecycle | Planned |
 | 020 | AWS storage: S3, EBS and EFS | Planned |
 | 021 | AWS application delivery: Route 53, load balancing and scaling | Planned |
@@ -67,7 +82,7 @@ Update this file after each session. Keep entries brief and record concrete evid
 
 ## Topics to revisit
 
-- [ ] AWS foundations course Lessons 016–023 (Lessons 016–018 delivered; all three completion checkpoints pending)
+- [ ] AWS foundations course Lessons 016–023 (Lesson 016 in progress; Lessons 017–018 not started)
 - [ ] Jenkins pipelines and shared libraries
 - [ ] Java WAR build and environment promotion
 - [ ] Python automation and API resilience
@@ -81,7 +96,7 @@ Update this file after each session. Keep entries brief and record concrete evid
 
 ## Scheduling guidance
 
-- Continue the accepted AWS foundations sequence at Lesson 019. Lessons 016–018 are delivered; completion remains pending until the user reports their checkpoints. Do not restart at account registration: the user already has an AWS account.
+- Continue Lesson 016 until the learner reviews the consolidated record and explicitly confirms completion. Only then begin Lesson 017; Lesson 018 follows Lesson 017. Do not skip ahead or treat delivered documentation as learner completion. Do not restart at account registration: the user already has an AWS account.
 - Give AWS increased weight across the rotation, pairing lessons with Terraform, IAM/security, networking, observability and CI/CD where useful.
 - Every AWS command-based lesson must include aligned PowerShell and Linux Bash commands, prerequisites, expected output and platform-specific differences.
 - Prefer free/local simulations or read-only inspection. Identify cost-bearing AWS resources and cleanup steps. Do not create paid resources without explicit user approval.
