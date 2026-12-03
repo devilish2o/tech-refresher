@@ -12,7 +12,7 @@ Update this file after each session. Keep entries brief and record concrete evid
 - Lessons 011–012: completed (user-reported, 2026-11-24).
 - Lesson 013: delivered (2026-11-24); completion checkpoint pending.
 - Lesson 014: delivered (2026-11-25); completion checkpoint pending. AWS supplementary lesson: IAM policy evaluation; supports AWS course Lesson 017.
-- Lesson 015: delivered (2026-11-26); completion checkpoint pending. AWS supplementary lesson: CloudTrail triage; supports AWS course Lesson 022.
+- Lesson 015: delivered (2026-11-26); completion checkpoint pending. AWS supplementary lesson: CloudTrail triage; supports AWS course Lesson 025.
 - AWS infrastructure course: Lesson 016 completed by learner confirmation on 2026-11-30. Root-account MFA and IAM Identity Center MFA enforcement remain unverified follow-up security checks. Lesson 017 is in progress from 2026-11-30; Lesson 018 remains not started. The five remaining AWS course topics are now Lessons 022–026.
 - Lessons 019–021 have been restored as numbered curriculum lessons (AWS IAM Identity Center SSO, Python subprocess automation and Terraform drift detection). All three are delivered; learner completion remains pending.
 
@@ -77,7 +77,7 @@ Lesson delivered; learner has not yet reported execution. Planned work is read-o
 | 012 | MATLAB telemetry anomaly detection | Completed (user-reported, 2026-11-24) |
 | 013 | Apache Ant Java WAR packaging | Delivered (2026-11-24); completion pending |
 | 014 | AWS IAM policy evaluation and least-privilege S3 access | Delivered (2026-11-25); completion pending; supplementary to AWS course Lesson 017 |
-| 015 | AWS CloudTrail S3 data-event triage and AccessDenied diagnosis | Delivered (2026-11-26); completion pending; supplementary to AWS course Lesson 022 |
+| 015 | AWS CloudTrail S3 data-event triage and AccessDenied diagnosis | Delivered (2026-11-26); completion pending; supplementary to AWS course Lesson 025 |
 | 016 | AWS account access, console, CLI and cost guardrails | Completed by learner confirmation (2026-11-30); CLI/STS, IAM and Organizations read-only discovery, Cost Explorer, USD 5 budget and four alert rules verified; root MFA and Identity Center MFA remain security follow-up items |
 | 017 | AWS IAM administration: identities, role trust and permission simulation | In progress (delivered 2026-11-28; started 2026-11-30); completion pending |
 | 018 | AWS VPC networking: trace a packet through the VPC | Not started; follows Lesson 017 |
@@ -102,7 +102,7 @@ These lessons were previously delivered in chat under conflicting numbers. They 
 
 ## Topics to revisit
 
-- [ ] AWS foundations course Lessons 016–023 (Lesson 016 completed; Lesson 017 in progress; Lesson 018 not started)
+- [ ] AWS infrastructure course Lessons 016–018 and 022–026 (Lesson 016 completed; Lesson 017 in progress; Lesson 018 not started)
 - [ ] Jenkins pipelines and shared libraries
 - [ ] Java WAR build and environment promotion
 - [ ] Python automation and API resilience
