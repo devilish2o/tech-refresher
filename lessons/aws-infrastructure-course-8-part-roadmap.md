@@ -91,4 +91,4 @@ For every command-based lesson:
 
 ## Progress rules
 
-The AWS course topics are Lessons **016–018 and 022–026**; Lessons 019–021 are the intervening curriculum lessons for SSO, Python automation and Terraform drift. Existing lessons **014 (IAM)** and **015 (CloudTrail)** are retained as supplementary AWS lessons and linked to Lessons 017 and 022 respectively. Their completion remains pending until the learner reports completion. Mark each new lesson Delivered when taught and Completed only after the learner reports its checkpoint.
+The AWS course topics are Lessons **016–018 and 022–026**; Lessons 019–021 are the intervening curriculum lessons for SSO, Python automation and Terraform drift. Existing lessons **014 (IAM)** and **015 (CloudTrail)** are retained as supplementary AWS lessons and linked to Lessons 017 and 025 respectively. Their completion remains pending until the learner reports completion. Mark each new lesson Delivered when taught and Completed only after the learner reports its checkpoint.
