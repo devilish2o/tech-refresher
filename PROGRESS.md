@@ -13,8 +13,8 @@ Update this file after each session. Keep entries brief and record concrete evid
 - Lesson 013: delivered (2026-11-24); completion checkpoint pending.
 - Lesson 014: delivered (2026-11-25); completion checkpoint pending. AWS supplementary lesson: IAM policy evaluation; supports AWS course Lesson 017.
 - Lesson 015: delivered (2026-11-26); completion checkpoint pending. AWS supplementary lesson: CloudTrail triage; supports AWS course Lesson 022.
-- AWS foundations course: Lesson 016 completed by learner confirmation on 2026-11-30. Root-account MFA and IAM Identity Center MFA enforcement remain unverified follow-up security checks. Lesson 017 is in progress from 2026-11-30; Lesson 018 remains not started. Official AWS Lessons 019–023 remain planned and retain their original subjects and numbering.
-- Three additional lessons delivered in chat under conflicting numbers 019–021 have been recovered as **supplementary, unnumbered** documents (see below). They are not learner-completed and do not replace official AWS Lessons 019–021.
+- AWS infrastructure course: Lesson 016 completed by learner confirmation on 2026-11-30. Root-account MFA and IAM Identity Center MFA enforcement remain unverified follow-up security checks. Lesson 017 is in progress from 2026-11-30; Lesson 018 remains not started. The five remaining AWS course topics are now Lessons 022–026.
+- Lessons 019–021 have been restored as numbered curriculum lessons (AWS IAM Identity Center SSO, Python subprocess automation and Terraform drift detection). All three are delivered; learner completion remains pending.
 
 ## Completed session — Lesson 016
 
@@ -81,21 +81,24 @@ Lesson delivered; learner has not yet reported execution. Planned work is read-o
 | 016 | AWS account access, console, CLI and cost guardrails | Completed by learner confirmation (2026-11-30); CLI/STS, IAM and Organizations read-only discovery, Cost Explorer, USD 5 budget and four alert rules verified; root MFA and Identity Center MFA remain security follow-up items |
 | 017 | AWS IAM administration: identities, role trust and permission simulation | In progress (delivered 2026-11-28; started 2026-11-30); completion pending |
 | 018 | AWS VPC networking: trace a packet through the VPC | Not started; follows Lesson 017 |
-| 019 | AWS EC2 Linux compute and lifecycle | Planned — official numbered AWS curriculum |
-| 020 | AWS storage: S3, EBS and EFS | Planned — official numbered AWS curriculum |
-| 021 | AWS application delivery: Route 53, load balancing and scaling | Planned — official numbered AWS curriculum |
-| 022 | AWS monitoring, auditing and incident troubleshooting | Planned — official numbered AWS curriculum; builds on Lesson 015 |
-| 023 | AWS Terraform and end-to-end operations | Planned — official numbered AWS curriculum |
+| 019 | AWS IAM Identity Center: configure CLI SSO | Delivered; learner completion pending |
+| 020 | Python automation: reliable subprocess execution | Delivered; learner completion pending |
+| 021 | Terraform: detect and reconcile infrastructure drift | Delivered; learner completion pending |
+| 022 | AWS EC2 Linux compute and lifecycle | Planned — AWS infrastructure course |
+| 023 | AWS storage: S3, EBS and EFS | Planned — AWS infrastructure course |
+| 024 | AWS application delivery: Route 53, load balancing and scaling | Planned — AWS infrastructure course |
+| 025 | AWS monitoring, auditing and incident troubleshooting | Planned — AWS infrastructure course; builds on Lesson 015 |
+| 026 | AWS Terraform and end-to-end operations | Planned — AWS infrastructure course |
 
-## Supplementary lessons recovered from chat
+## Lessons 019–021 — recovered and numbered
 
-These were previously delivered in chat with conflicting lesson numbers 019–021. They are now documented as supplementary material only; they are not part of the numbered AWS sequence and have not been marked complete.
+These lessons were previously delivered in chat under conflicting numbers. They now occupy the next three curriculum numbers; they have not been marked complete.
 
-| Supplementary document | Topic | Status |
-|---|---|---|
-| [AWS IAM Identity Center — configure CLI SSO](lessons/supplementary-aws-iam-identity-center-sso.md) | Configure a named AWS CLI SSO profile and verify temporary role credentials | Delivered in chat; learner completion pending |
-| [Python — reliable subprocess execution](lessons/supplementary-python-subprocess-runner.md) | Bounded command execution, timeout handling and retry safety | Delivered in chat; learner completion pending |
-| [Terraform — detect and reconcile infrastructure drift](lessons/supplementary-terraform-drift-detection.md) | Local-file drift simulation and refresh-only planning | Delivered in chat; learner completion pending |
+| Lesson | Topic | Status |
+|---:|---|---|
+| [019](lessons/lesson-019-aws-iam-identity-center-sso.md) | AWS IAM Identity Center — configure CLI SSO | Delivered; learner completion pending |
+| [020](lessons/lesson-020-python-subprocess-runner.md) | Python — reliable subprocess execution | Delivered; learner completion pending |
+| [021](lessons/lesson-021-terraform-drift-detection.md) | Terraform — detect and reconcile infrastructure drift | Delivered; learner completion pending |
 
 ## Topics to revisit
 
@@ -114,7 +117,7 @@ These were previously delivered in chat with conflicting lesson numbers 019–02
 ## Scheduling guidance
 
 - Lesson 016 was confirmed complete by the learner on 2026-11-30. Lesson 017 is in progress; Lesson 018 follows only after Lesson 017 completion. Keep root MFA and IAM Identity Center MFA enforcement as explicit security follow-up checks. Do not skip ahead or treat delivered documentation as learner completion. Do not restart at account registration: the user already has an AWS account.
-- Keep the official AWS numbering 016–023 intact. Supplementary chat lessons must never consume or replace those lesson numbers.
+- Keep the curriculum numbering 016–026 continuous. Lessons 019–021 are numbered practice lessons; the remaining AWS course topics follow as Lessons 022–026.
 - Give AWS increased weight across the rotation, pairing lessons with Terraform, IAM/security, networking, observability and CI/CD where useful.
 - Every AWS command-based lesson must include aligned PowerShell and Linux Bash commands, prerequisites, expected output and platform-specific differences.
 - Prefer free/local simulations or read-only inspection. Identify cost-bearing AWS resources and cleanup steps. Do not create paid resources without explicit user approval.
