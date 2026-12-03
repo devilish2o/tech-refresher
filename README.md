@@ -36,15 +36,10 @@ Core rotation: Jenkins and CI/CD; Java WAR builds with Maven/Ant; Python automat
 - [Lesson 016 — AWS account access, console, CLI and cost guardrails](lessons/lesson-016-aws-account-access-console-cli.md) — securely access the existing account, verify AWS CLI v2 and STS identity, and inspect billing without provisioning resources.
 - [Lesson 017 — AWS IAM administration: identities, role trust and permission simulation](lessons/lesson-017-aws-iam-administration-permissions.md) — inspect Identity Center access, separate role trust from permissions, and simulate four EC2 authorization outcomes without changing AWS resources.
 - [Lesson 018 — AWS VPC networking: trace a packet through the VPC](lessons/lesson-018-aws-vpc-networking.md) — inspect VPCs, subnets, route tables, gateways, security groups and NACLs; trace public/private traffic and sketch a two-AZ design without provisioning resources.
-- **Lessons 019–023 remain the official AWS roadmap** in [the 8-part course plan](lessons/aws-infrastructure-course-8-part-roadmap.md); do not renumber them to match supplementary chat lessons.
-
-## Supplementary lessons (not part of numbered curriculum)
-
-These three lessons were delivered in chat under conflicting numbers 019–021. They are preserved here as supplementary practice and do not replace, complete, or renumber the official AWS lessons 019–021.
-
-- [AWS IAM Identity Center — configure CLI SSO](lessons/supplementary-aws-iam-identity-center-sso.md) — configure a dedicated AWS CLI SSO profile and verify temporary role credentials.
-- [Python — reliable subprocess execution](lessons/supplementary-python-subprocess-runner.md) — implement bounded command execution, timeout handling and safe retry decisions.
-- [Terraform — detect and reconcile infrastructure drift](lessons/supplementary-terraform-drift-detection.md) — simulate local-file drift and compare normal with refresh-only planning.
+- [Lesson 019 — AWS IAM Identity Center: configure CLI SSO](lessons/lesson-019-aws-iam-identity-center-sso.md) — configure a dedicated AWS CLI SSO profile and verify temporary role credentials.
+- [Lesson 020 — Python automation: reliable subprocess execution](lessons/lesson-020-python-subprocess-runner.md) — implement bounded command execution, timeout handling and safe retry decisions.
+- [Lesson 021 — Terraform: detect and reconcile infrastructure drift](lessons/lesson-021-terraform-drift-detection.md) — simulate local-file drift and compare normal with refresh-only planning.
+- **Lessons 022–026** continue the AWS infrastructure course in [the updated course plan](lessons/aws-infrastructure-course-8-part-roadmap.md).
 
 ## Repository map
 
