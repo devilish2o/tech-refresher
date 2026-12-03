@@ -1,9 +1,9 @@
-# AWS Infrastructure Engineering — 8-part practical course
+# AWS Infrastructure Engineering — practical course sequence
 
-**Course mapping:** Eight consecutive daily refresher lessons, numbered **016–023** in the existing course. Existing AWS lessons 014 (IAM policy evaluation) and 015 (CloudTrail triage) remain supplementary groundwork; they are not renumbered or marked complete.
+**Course mapping:** The AWS sequence begins with Lessons **016–018** and resumes at **022–026**. Lessons 019–021 are inserted in the overall curriculum for IAM Identity Center SSO, Python subprocess automation and Terraform drift detection. Existing AWS lessons 014 (IAM policy evaluation) and 015 (CloudTrail triage) remain supplementary groundwork; they are not renumbered or marked complete.
 
 **Audience:** Senior DevOps / infrastructure engineer who already has an AWS account but is new to AWS administration.  
-**Format:** Eight focused tutorials, approximately 30 minutes each.  
+**Format:** Focused tutorials, approximately 30 minutes each.  
 **Command parity:** Every applicable CLI exercise includes Windows PowerShell and Linux Bash. AWS CLI syntax is generally shared; shell syntax, paths, environment variables, JSON tools and installation differ.
 
 ## Outcome
@@ -44,35 +44,35 @@ Topics: VPC CIDR and subnet sizing; public/private subnets across Availability Z
 
 **Practical:** Inspect existing VPCs, subnets, routes and security groups in console and AWS CLI. Draw a two-AZ public/private design and verify route decisions. No paid NAT Gateway creation.
 
-### Lesson 019 — EC2: create and operate a Linux cloud server
+### Lesson 022 — EC2: create and operate a Linux cloud server
 **Objective:** Provision, connect to, maintain and remove a virtual machine safely.
 
 Topics: EC2 instances, AMIs, instance families/sizes and launch templates; EBS root/data volumes, snapshots, user data and instance metadata; subnet placement, security groups and addressing; SSH versus Systems Manager Session Manager and instance profiles; instance lifecycle, status checks, stop/start versus terminate and tagging.
 
 **Practical:** Inspect EC2 inventory and pricing first. With explicit approval, launch a smallest-suitable disposable instance using a restricted security group and supported connection method; install a simple web service, validate it, then terminate and verify cleanup. Otherwise complete a console/CLI dry-run and local simulation.
 
-### Lesson 020 — AWS storage: S3, EBS and EFS
+### Lesson 023 — AWS storage: S3, EBS and EFS
 **Objective:** Select and operate the appropriate AWS storage model.
 
 Topics: S3 buckets/objects/prefixes, Block Public Access, bucket policies and encryption; versioning, lifecycle and storage classes; EBS block volumes and snapshots versus EFS shared filesystems versus S3 object storage; backup/restore, retention, data protection and cost; AWS CLI object operations and safe deletion.
 
 **Practical:** Inspect storage configuration, then use a private disposable S3 bucket only with approval; upload/download a synthetic file, test access, version/restore and remove the bucket. Explain EBS/EFS trade-offs.
 
-### Lesson 021 — Application delivery: DNS, load balancing and scaling
+### Lesson 024 — Application delivery: DNS, load balancing and scaling
 **Objective:** Understand how an application is exposed and made resilient.
 
 Topics: Route 53 hosted zones and records; Elastic Load Balancing (ALB versus NLB), listeners, target groups and health checks; TLS termination and certificate management; launch templates and Auto Scaling Groups; multi-AZ design, public/private application tiers and outbound access; availability, resilience and cost trade-offs.
 
 **Practical:** Trace a request through DNS → load balancer → target → application. Inspect existing resources or use an architecture/local simulation. Provision a load balancer only with explicit cost approval and teardown plan.
 
-### Lesson 022 — Monitoring, auditing and incident troubleshooting (builds on Lesson 015)
+### Lesson 025 — Monitoring, auditing and incident troubleshooting (builds on Lesson 015)
 **Objective:** Operate AWS workloads using telemetry and audit evidence.
 
 Topics: CloudWatch metrics, alarms, dashboards, Logs and Logs Insights; CloudTrail management events versus data events and Event history limitations; VPC Flow Logs, EC2 status checks and AWS Config overview; correlate UTC timestamps, event IDs, request IDs, identities and resource IDs; diagnose CPU, disk, network, health-check and AccessDenied incidents; cost and operational alerting.
 
 **Practical:** Analyse synthetic CloudTrail/CloudWatch records and, if available, inspect read-only account telemetry. Explain why S3 data events require explicit configuration and can incur charges.
 
-### Lesson 023 — Terraform and end-to-end AWS operations
+### Lesson 026 — Terraform and end-to-end AWS operations
 **Objective:** Reproduce a small AWS environment predictably and safely.
 
 Topics: Terraform AWS provider, authentication, variables, outputs and state; init/fmt/validate/plan/apply/refresh/destroy; state sensitivity, locking and remote backend concepts; modules, tags, environment separation and drift; CI/CD integration, change review, validation and rollback; cost review, teardown and handover.
@@ -91,4 +91,4 @@ For every command-based lesson:
 
 ## Progress rules
 
-The eight course lessons are **016–023**. Existing lessons **014 (IAM)** and **015 (CloudTrail)** are retained as supplementary AWS lessons and linked to Lessons 017 and 022 respectively. Their completion remains pending until the learner reports completion. Mark each new lesson Delivered when taught and Completed only after the learner reports its checkpoint.
+The AWS course topics are Lessons **016–018 and 022–026**; Lessons 019–021 are the intervening curriculum lessons for SSO, Python automation and Terraform drift. Existing lessons **014 (IAM)** and **015 (CloudTrail)** are retained as supplementary AWS lessons and linked to Lessons 017 and 022 respectively. Their completion remains pending until the learner reports completion. Mark each new lesson Delivered when taught and Completed only after the learner reports its checkpoint.
