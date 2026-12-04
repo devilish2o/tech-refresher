@@ -39,6 +39,7 @@ Core rotation: Jenkins and CI/CD; Java WAR builds with Maven/Ant; Python automat
 - [Lesson 019 — AWS IAM Identity Center: configure CLI SSO](lessons/lesson-019-aws-iam-identity-center-sso.md) — configure a dedicated AWS CLI SSO profile and verify temporary role credentials.
 - [Lesson 020 — Python automation: reliable subprocess execution](lessons/lesson-020-python-subprocess-runner.md) — implement bounded command execution, timeout handling and safe retry decisions.
 - [Lesson 021 — Terraform: detect and reconcile infrastructure drift](lessons/lesson-021-terraform-drift-detection.md) — simulate local-file drift and compare normal with refresh-only planning.
+- [Lesson 022 — AWS EC2: inventory, health checks and lifecycle decisions](lessons/lesson-022-aws-ec2-operations.md) — inspect instances, status checks and EBS attachments without changing resources.
 - **Lessons 022–026** continue the AWS infrastructure course in [the updated course plan](lessons/aws-infrastructure-course-8-part-roadmap.md).
 
 ## Repository map
