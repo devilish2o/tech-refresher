@@ -1,0 +1,147 @@
+# Lesson 023 — AWS Storage: S3, EBS and EFS
+
+**Duration:** 30 minutes  
+**Domain:** AWS infrastructure / storage / resilience  
+**Status:** Delivered; learner completion pending  
+**Assumptions:** AWS CLI v2, PowerShell 5.1+ or Bash; example Region `us-east-2`. Read-only inspection only; no resources created or modified.
+
+## Objective
+
+Select the appropriate AWS storage service and inspect protection, attachment and recovery configuration. Practise distinguishing backup from replication and storage durability from application-level recoverability.
+
+## Exact skills
+
+- S3 object storage, versioning, public-access block, encryption and lifecycle.
+- EBS persistent block storage, AZ scope, volume types, snapshots and restore.
+- EFS shared managed NFS filesystem, mount targets and network controls.
+- Recovery objectives, application consistency and storage-cost pitfalls.
+
+## Timed plan
+
+| Time | Activity |
+|---:|---|
+| 0–5 min | Storage selection and architecture |
+| 5–12 min | Inspect S3 protection settings |
+| 12–19 min | Inspect EBS volumes and snapshots |
+| 19–24 min | Inspect EFS and mount targets |
+| 24–28 min | Recovery and security scenarios |
+| 28–30 min | Self-check and checkpoint |
+
+## Documentation
+
+- [AWS storage service decision guide](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-storage-service.html)
+- [Amazon EBS features and snapshots](https://docs.aws.amazon.com/ebs/latest/userguide/EBSFeatures.html)
+
+## Exercise — read-only inventory
+
+### A. Set Region
+
+PowerShell:
+```powershell
+$AWS_REGION = "us-east-2"
+```
+
+Bash:
+```bash
+AWS_REGION="us-east-2"
+```
+
+### B. List S3 buckets
+
+Both shells:
+```bash
+aws s3api list-buckets --query "Buckets[].{Name:Name,Created:CreationDate}" --output table --no-cli-pager
+```
+
+For an authorised test bucket, inspect:
+
+PowerShell:
+```powershell
+$BUCKET = "YOUR_TEST_BUCKET"
+aws s3api get-bucket-versioning --bucket $BUCKET --no-cli-pager
+aws s3api get-public-access-block --bucket $BUCKET --no-cli-pager
+aws s3api get-bucket-encryption --bucket $BUCKET --no-cli-pager
+aws s3api get-bucket-lifecycle-configuration --bucket $BUCKET --no-cli-pager
+```
+
+Bash:
+```bash
+BUCKET="YOUR_TEST_BUCKET"
+aws s3api get-bucket-versioning --bucket "$BUCKET" --no-cli-pager
+aws s3api get-public-access-block --bucket "$BUCKET" --no-cli-pager
+aws s3api get-bucket-encryption --bucket "$BUCKET" --no-cli-pager
+aws s3api get-bucket-lifecycle-configuration --bucket "$BUCKET" --no-cli-pager
+```
+
+Missing explicit configuration may return an error; it does not alone prove a bucket is public or unencrypted. Assess effective access, account-level controls and default encryption separately.
+
+### C. Inspect EBS
+
+PowerShell and Bash:
+```bash
+aws ec2 describe-volumes --region "$AWS_REGION" --query "Volumes[].{Id:VolumeId,State:State,GiB:Size,Type:VolumeType,Encrypted:Encrypted,AZ:AvailabilityZone,AttachedTo:Attachments[].InstanceId}" --output table --no-cli-pager
+aws ec2 describe-snapshots --region "$AWS_REGION" --owner-ids self --query "Snapshots[].{Id:SnapshotId,State:State,Volume:VolumeId,GiB:VolumeSize,Started:StartTime,Encrypted:Encrypted}" --output table --no-cli-pager
+```
+
+PowerShell uses `$AWS_REGION` instead of `"$AWS_REGION"`. Identify unattached volumes, volume types, encryption and available recovery points. Snapshots are incremental, but not automatically application-consistent.
+
+### D. Inspect EFS
+
+PowerShell:
+```powershell
+aws efs describe-file-systems --region $AWS_REGION --query "FileSystems[].{Id:FileSystemId,State:LifeCycleState,Bytes:SizeInBytes.Value,Encrypted:Encrypted,Performance:PerformanceMode,Throughput:ThroughputMode}" --output table --no-cli-pager
+```
+
+Bash:
+```bash
+aws efs describe-file-systems --region "$AWS_REGION" --query "FileSystems[].{Id:FileSystemId,State:LifeCycleState,Bytes:SizeInBytes.Value,Encrypted:Encrypted,Performance:PerformanceMode,Throughput:ThroughputMode}" --output table --no-cli-pager
+```
+
+For a filesystem you are authorised to inspect:
+
+PowerShell:
+```powershell
+$EFS_ID = "fs-YOUR_TEST_ID"
+aws efs describe-mount-targets --region $AWS_REGION --file-system-id $EFS_ID --query "MountTargets[].{AZ:AvailabilityZoneName,State:LifeCycleState,Subnet:SubnetId,IP:IpAddress}" --output table --no-cli-pager
+```
+
+Bash:
+```bash
+EFS_ID="fs-YOUR_TEST_ID"
+aws efs describe-mount-targets --region "$AWS_REGION" --file-system-id "$EFS_ID" --query "MountTargets[].{AZ:AvailabilityZoneName,State:LifeCycleState,Subnet:SubnetId,IP:IpAddress}" --output table --no-cli-pager
+```
+
+## Selection quick reference
+
+| Requirement | Service |
+|---|---|
+| Object repository, backups, data lake | S3 |
+| EC2 boot/data block device | EBS |
+| Shared POSIX filesystem across Linux hosts | EFS |
+| Restore a deleted EBS data volume | Snapshot → new volume → validation |
+| Recover overwritten S3 object | Versioning, if enabled and versions protected |
+
+## Incident scenarios
+
+1. **S3 artifact overwritten:** check versioning, access evidence and protection against deleting old versions; restore only through a controlled test.
+2. **EC2 disk lost:** find a suitable EBS recovery point, restore to a new volume and validate OS/data consistency before reconnecting workloads.
+3. **Two EC2 nodes need shared files:** consider EFS; verify mount targets, NFS security-group rules, filesystem policy and client permissions.
+4. **Backups exist but recovery is slow:** review RTO/RPO, restore throughput, consistency and whether restore tests have been performed.
+
+## Production / interview relevance
+
+Explain storage selection using access semantics, latency, durability, recovery objectives, security and cost. Distinguish S3 object storage, EBS block storage and EFS shared filesystem. A backup that has never been restored is an unverified recovery plan.
+
+## Self-check
+
+1. Can an ordinary EBS volume be attached directly across AZs? **No; EBS volumes are AZ-scoped.**
+2. Does an EBS snapshot guarantee database application consistency? **No.**
+3. Does S3 versioning prevent every possible deletion? **No.**
+4. Is EFS designed for shared filesystem access? **Yes.**
+5. Is lifecycle expiration the same as a tested backup/recovery plan? **No.**
+
+## Completion checkpoint
+
+Report Lesson 023 completed after inspecting S3 protection, EBS volumes/snapshots and EFS/mount targets (or documenting no resources/access), working through the scenarios and completing the self-check.
+
+**Safety:** Read-only CLI inspection only. Never paste account-specific output, bucket names, ARNs or private configuration into public Git.
