@@ -12,7 +12,7 @@ A practical, rolling refresher for an experienced DevOps / infrastructure engine
 
 **AWS receives increased emphasis** and is a high-priority recurring subject alongside Terraform, Kubernetes, Docker and CI/CD. Cover AWS practically across IAM, EC2, VPC/subnets/route tables, security groups and NACLs, S3, RDS, Elastic Load Balancing, Auto Scaling, CloudWatch, CloudTrail, Systems Manager, ECR and EKS. Prefer local simulations or read-only console/CLI inspection when a lab could incur charges. Any resource-creation exercise must identify possible costs, use disposable resources, and include cleanup.
 
-Core rotation: Jenkins and CI/CD; Java WAR builds with Maven/Ant; Python automation; Terraform; Docker; Kubernetes; Linux; Windows and PowerShell; networking; defensive security; MATLAB; Git; observability and troubleshooting.
+Core rotation: Jenkins and CI/CD; Java WAR builds with Maven/Ant; Python automation; Terraform; Docker; Kubernetes; Linux; Windows and PowerShell; networking; defensive security; MATLAB; Git; observability and troubleshooting. **New HPC topics in the queue:** Warewulf (Linux cluster OS provisioning, images, node registry, profiles and overlays) and Slurm (job scheduling, partitions, resource requests, queue inspection, job arrays and operations troubleshooting).
 
 **Paused for hands-on lessons:** Control-M and Axway SecureTransport, because neither product is installed in the current practice environment. Do not schedule further hands-on tutorials for these products unless the user later confirms an appropriate environment or explicitly requests a conceptual simulation.
 
@@ -43,7 +43,7 @@ Core rotation: Jenkins and CI/CD; Java WAR builds with Maven/Ant; Python automat
 - [Lesson 023 — AWS storage: S3, EBS and EFS](lessons/lesson-023-aws-ebs-efs-s3-storage.md) — inspect storage protection, volumes, snapshots and shared filesystem configuration; focus on recovery and cost without provisioning.
 - [Lesson 024 — AWS application delivery: Route 53, load balancing and scaling](lessons/lesson-024-aws-route53-load-balancing-scaling.md) — read-only inventory and health diagnostics for load balancers, target groups and Auto Scaling Groups.
 
-- [Lesson 025 — AWS CloudWatch Logs Insights: incident investigation](lessons/lesson-025-cloudwatch-logs-insights-incident-investigation.md) — query errors, slow requests and latency trends; build an evidence-based incident summary with synthetic or authorised test logs.
+- [Lesson 025 — AWS CloudWatch Logs Insights: incident investigation](lessons/lesson-025-cloudwatch-logs-insights-incident-investigation.md) — query errors, slow requests and latency trends; build an evidence-based incident summary with synthetic or authorised test logs.\n- [Lesson 026 — AWS Terraform and end-to-end operations](lessons/aws-infrastructure-course-8-part-roadmap.md) — planned capstone in the AWS infrastructure course.\n- [Lesson 027 — Warewulf v4: node registry, profiles and image provisioning](lessons/lesson-027-warewulf-node-provisioning.md) — review image-based HPC node provisioning, configuration consistency, isolated provisioning networks and safe staged rollout.
 
 ## Repository map
 
