@@ -88,7 +88,7 @@ Lesson delivered; learner has not yet reported execution. Planned work is read-o
 | 023 | AWS storage: S3, EBS and EFS | Delivered (2026-12-09); completion pending |
 | 024 | AWS application delivery: Route 53, load balancing and scaling | Delivered (2026-12-06; GitHub file verified 2026-12-09); completion pending |
 | 025 | AWS CloudWatch Logs Insights: incident investigation | Delivered (2026-12-09); GitHub lesson and README link published; completion pending |
-| 026 | AWS Terraform and end-to-end operations | Planned — AWS infrastructure course |\n| 027 | Warewulf v4: node registry, profiles and image provisioning | Delivered (2026-12-09); completion pending |\n| Queue | Slurm workload manager: partitions, job requests, queue monitoring, job arrays and operational troubleshooting | Added to queue; not yet delivered |
+| 026 | Terraform: end-to-end AWS infrastructure operations | Delivered (2026-12-09); completion pending |\n| 027 | Warewulf v4: node registry, profiles and image provisioning | Delivered (2026-12-09); completion pending |\n| Queue | Slurm workload manager: partitions, job requests, queue monitoring, job arrays and operational troubleshooting | Added to queue; not yet delivered |
 
 ## Lessons 023–024 — restored to the repository
 
@@ -107,7 +107,7 @@ These lessons were previously delivered in chat under conflicting numbers. They 
 
 ## Topics to revisit
 
-- [ ] AWS infrastructure course Lessons 016–018 and 022–026 (Lesson 016 completed; Lesson 017 in progress; Lesson 018 delivered, completion pending; Lessons 022–025 delivered, completion pending)
+- [ ] AWS infrastructure course Lessons 016–018 and 022–026 (Lesson 016 completed; Lesson 017 in progress; Lessons 018 and 022–026 delivered, completion pending)
 - [ ] Jenkins pipelines and shared libraries
 - [ ] Java WAR build and environment promotion
 - [ ] Python automation and API resilience
@@ -122,7 +122,7 @@ These lessons were previously delivered in chat under conflicting numbers. They 
 ## Scheduling guidance
 
 - Lesson 016 was confirmed complete by the learner on 2026-11-30. Lesson 017 is in progress; Lesson 018 follows only after Lesson 017 completion. Keep root MFA and IAM Identity Center MFA enforcement as explicit security follow-up checks. Do not skip ahead or treat delivered documentation as learner completion. Do not restart at account registration: the user already has an AWS account.
-- Keep the curriculum numbering 016–026 continuous. Lessons 019–021 are numbered practice lessons; the remaining AWS course topics follow as Lessons 022–026.
+- Keep the curriculum numbering 016–027 continuous. Lessons 019–021 are numbered practice lessons; AWS capstone Lesson 026 is delivered and Lesson 027 begins the broader HPC rotation.
 - Give AWS increased weight across the rotation, pairing lessons with Terraform, IAM/security, networking, observability and CI/CD where useful. Warewulf and Slurm are now queued as HPC topics in the broader rotation.
 - Every AWS command-based lesson must include aligned PowerShell and Linux Bash commands, prerequisites, expected output and platform-specific differences.
 - Prefer free/local simulations or read-only inspection. Identify cost-bearing AWS resources and cleanup steps. Do not create paid resources without explicit user approval.
