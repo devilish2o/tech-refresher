@@ -85,10 +85,15 @@ Lesson delivered; learner has not yet reported execution. Planned work is read-o
 | 020 | Python automation: reliable subprocess execution | Delivered; learner completion pending |
 | 021 | Terraform: detect and reconcile infrastructure drift | Delivered; learner completion pending |
 | 022 | AWS EC2: inventory, health checks and lifecycle decisions | Delivered (2026-12-04); completion pending |
-| 023 | AWS storage: S3, EBS and EFS | Planned — AWS infrastructure course |
-| 024 | AWS application delivery: Route 53, load balancing and scaling | Delivered (2026-12-06); completion pending |
+| 023 | AWS storage: S3, EBS and EFS | Delivered (2026-12-09); completion pending |
+| 024 | AWS application delivery: Route 53, load balancing and scaling | Delivered (2026-12-06; GitHub file verified 2026-12-09); completion pending |
 | 025 | AWS monitoring, auditing and incident troubleshooting | Planned — AWS infrastructure course; builds on Lesson 015 |
 | 026 | AWS Terraform and end-to-end operations | Planned — AWS infrastructure course |
+
+## Lessons 023–024 — restored to the repository
+
+- Lesson 023 storage lesson file created on 2026-12-09 and linked in README; delivered, learner completion pending.
+- Lesson 024 application-delivery lesson file was present on GitHub; its README link and delivered/pending status were checked on 2026-12-09.
 
 ## Lessons 019–021 — recovered and numbered
 
@@ -102,7 +107,7 @@ These lessons were previously delivered in chat under conflicting numbers. They 
 
 ## Topics to revisit
 
-- [ ] AWS infrastructure course Lessons 016–018 and 022–026 (Lesson 016 completed; Lesson 017 in progress; Lesson 018 delivered, completion pending; Lesson 022 and 024 delivered, completion pending; Lesson 023 storage remains planned)
+- [ ] AWS infrastructure course Lessons 016–018 and 022–026 (Lesson 016 completed; Lesson 017 in progress; Lesson 018 delivered, completion pending; Lessons 022–024 delivered, completion pending)
 - [ ] Jenkins pipelines and shared libraries
 - [ ] Java WAR build and environment promotion
 - [ ] Python automation and API resilience
