@@ -43,7 +43,8 @@ Core rotation: Jenkins and CI/CD; Java WAR builds with Maven/Ant; Python automat
 - [Lesson 023 — AWS storage: S3, EBS and EFS](lessons/lesson-023-aws-ebs-efs-s3-storage.md) — inspect storage protection, volumes, snapshots and shared filesystem configuration; focus on recovery and cost without provisioning.
 - [Lesson 024 — AWS application delivery: Route 53, load balancing and scaling](lessons/lesson-024-aws-route53-load-balancing-scaling.md) — read-only inventory and health diagnostics for load balancers, target groups and Auto Scaling Groups.
 
-- [Lesson 025 — AWS CloudWatch Logs Insights: incident investigation](lessons/lesson-025-cloudwatch-logs-insights-incident-investigation.md) — query errors, slow requests and latency trends; build an evidence-based incident summary with synthetic or authorised test logs.\n- [Lesson 026 — Terraform: end-to-end AWS infrastructure operations](lessons/lesson-026-terraform-aws-end-to-end-operations.md) — module/environment structure, local lifecycle simulation, S3 remote state and locking, drift response, CI/CD approval, validation and recovery.
+- [Lesson 025 — AWS CloudWatch Logs Insights: incident investigation](lessons/lesson-025-cloudwatch-logs-insights-incident-investigation.md) — query errors, slow requests and latency trends; build an evidence-based incident summary with synthetic or authorised test logs.
+- [Lesson 026 — Terraform: end-to-end AWS infrastructure operations](lessons/lesson-026-terraform-aws-end-to-end-operations.md) — module/environment structure, local lifecycle simulation, S3 remote state and locking, drift response, CI/CD approval, validation and recovery.
 
 ## Repository map
 
