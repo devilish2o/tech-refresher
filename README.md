@@ -40,8 +40,8 @@ Core rotation: Jenkins and CI/CD; Java WAR builds with Maven/Ant; Python automat
 - [Lesson 020 — Python automation: reliable subprocess execution](lessons/lesson-020-python-subprocess-runner.md) — implement bounded command execution, timeout handling and safe retry decisions.
 - [Lesson 021 — Terraform: detect and reconcile infrastructure drift](lessons/lesson-021-terraform-drift-detection.md) — simulate local-file drift and compare normal with refresh-only planning.
 - [Lesson 022 — AWS EC2: inventory, health checks and lifecycle decisions](lessons/lesson-022-aws-ec2-operations.md) — inspect instances, status checks and EBS attachments without changing resources.
+- [Lesson 023 — AWS storage: S3, EBS and EFS](lessons/lesson-023-aws-ebs-efs-s3-storage.md) — inspect storage protection, volumes, snapshots and shared filesystem configuration; focus on recovery and cost without provisioning.
 - [Lesson 024 — AWS application delivery: Route 53, load balancing and scaling](lessons/lesson-024-aws-route53-load-balancing-scaling.md) — read-only inventory and health diagnostics for load balancers, target groups and Auto Scaling Groups.
-- Lesson 023 (AWS storage: S3, EBS and EFS) remains next in the AWS course roadmap; see [the course plan](lessons/aws-infrastructure-course-8-part-roadmap.md).
 
 ## Repository map
 
