@@ -88,7 +88,9 @@ Lesson delivered; learner has not yet reported execution. Planned work is read-o
 | 023 | AWS storage: S3, EBS and EFS | Delivered (2026-12-09); completion pending |
 | 024 | AWS application delivery: Route 53, load balancing and scaling | Delivered (2026-12-06; GitHub file verified 2026-12-09); completion pending |
 | 025 | AWS CloudWatch Logs Insights: incident investigation | Delivered (2026-12-09); GitHub lesson and README link published; completion pending |
-| 026 | Terraform: end-to-end AWS infrastructure operations | Delivered (2026-12-09); completion pending |\n| 027 | Warewulf v4: node registry, profiles and image provisioning | Delivered (2026-12-09); completion pending |\n| Queue | Slurm workload manager: partitions, job requests, queue monitoring, job arrays and operational troubleshooting | Added to queue; not yet delivered |
+| 026 | Terraform: end-to-end AWS infrastructure operations | Delivered (2026-12-09); completion pending |
+| 027 | Warewulf v4: node registry, profiles and image provisioning | Delivered (2026-12-09); completion pending |
+| Queue | Slurm workload manager: partitions, job requests, queue monitoring, job arrays and operational troubleshooting | Added to queue; not yet delivered |
 
 ## Lessons 023–024 — restored to the repository
 
@@ -117,7 +119,9 @@ These lessons were previously delivered in chat under conflicting numbers. They 
 - [ ] Linux and Windows diagnostics
 - [ ] Networking, TLS and defensive security
 - [ ] MATLAB refresh
-- [ ] Git, observability and incident response\n- [ ] Warewulf HPC cluster provisioning\n- [ ] Slurm workload scheduling and operations
+- [ ] Git, observability and incident response
+- [ ] Warewulf HPC cluster provisioning
+- [ ] Slurm workload scheduling and operations
 
 ## Scheduling guidance
 
