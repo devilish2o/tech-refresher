@@ -89,8 +89,8 @@ Lesson delivered; learner has not yet reported execution. Planned work is read-o
 | 024 | AWS application delivery: Route 53, load balancing and scaling | Delivered (2026-12-06; GitHub file verified 2026-12-09); completion pending |
 | 025 | AWS CloudWatch Logs Insights: incident investigation | Delivered (2026-12-09); GitHub lesson and README link published; completion pending |
 | 026 | Terraform: end-to-end AWS infrastructure operations | Delivered (2026-12-09); completion pending |
-| 027 | Warewulf v4: node registry, profiles and image provisioning | Delivered (2026-12-09); completion pending |
-| Queue | Slurm workload manager: partitions, job requests, queue monitoring, job arrays and operational troubleshooting | Added to queue; not yet delivered |
+| 027 | Warewulf v4: node registry, profiles and image provisioning | Delivered (2026-12-09); completion pending; file needs verification/restoration |\n| 028 | Slurm: submit, monitor and troubleshoot a batch workload | Delivered (2026-12-10); completion pending |
+| 028 | Slurm workload manager: partitions, batch scripts, queue monitoring, accounting and operational troubleshooting | Delivered (2026-12-10); completion pending |
 
 ## Lessons 023–024 — restored to the repository
 
@@ -121,12 +121,12 @@ These lessons were previously delivered in chat under conflicting numbers. They 
 - [ ] MATLAB refresh
 - [ ] Git, observability and incident response
 - [ ] Warewulf HPC cluster provisioning
-- [ ] Slurm workload scheduling and operations
+- [ ] Slurm workload scheduling and operations (Lesson 028 delivered; completion pending)
 
 ## Scheduling guidance
 
 - Lesson 016 was confirmed complete by the learner on 2026-11-30. Lesson 017 is in progress; Lesson 018 follows only after Lesson 017 completion. Keep root MFA and IAM Identity Center MFA enforcement as explicit security follow-up checks. Do not skip ahead or treat delivered documentation as learner completion. Do not restart at account registration: the user already has an AWS account.
-- Keep the curriculum numbering 016–027 continuous. Lessons 019–021 are numbered practice lessons; AWS capstone Lesson 026 is delivered and Lesson 027 begins the broader HPC rotation.
+- Keep the curriculum numbering continuous. Lessons 019–021 are numbered practice lessons; AWS capstone Lesson 026 is delivered, Lesson 027 is Warewulf, and Lesson 028 is Slurm.
 - Give AWS increased weight across the rotation, pairing lessons with Terraform, IAM/security, networking, observability and CI/CD where useful. Warewulf and Slurm are now queued as HPC topics in the broader rotation.
 - Every AWS command-based lesson must include aligned PowerShell and Linux Bash commands, prerequisites, expected output and platform-specific differences.
 - Prefer free/local simulations or read-only inspection. Identify cost-bearing AWS resources and cleanup steps. Do not create paid resources without explicit user approval.
