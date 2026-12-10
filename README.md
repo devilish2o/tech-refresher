@@ -44,7 +44,7 @@ Core rotation: Jenkins and CI/CD; Java WAR builds with Maven/Ant; Python automat
 - [Lesson 024 — AWS application delivery: Route 53, load balancing and scaling](lessons/lesson-024-aws-route53-load-balancing-scaling.md) — read-only inventory and health diagnostics for load balancers, target groups and Auto Scaling Groups.
 
 - [Lesson 025 — AWS CloudWatch Logs Insights: incident investigation](lessons/lesson-025-cloudwatch-logs-insights-incident-investigation.md) — query errors, slow requests and latency trends; build an evidence-based incident summary with synthetic or authorised test logs.
-- [Lesson 026 — Terraform: end-to-end AWS infrastructure operations](lessons/lesson-026-terraform-aws-end-to-end-operations.md) — module/environment structure, local lifecycle simulation, S3 remote state and locking, drift response, CI/CD approval, validation and recovery.
+- [Lesson 026 — Terraform: end-to-end AWS infrastructure operations](lessons/lesson-026-terraform-aws-end-to-end-operations.md) — module/environment structure, local lifecycle simulation, S3 remote state and locking, drift response, CI/CD approval, validation and recovery.\n- [Lesson 027 — Warewulf v4: node registry, profiles and image provisioning](lessons/lesson-027-warewulf-v4.md) — HPC cluster provisioning concepts and operations. (File path listed in progress; verify/restore if absent.)\n- [Lesson 028 — Slurm: submit, monitor and troubleshoot a batch workload](lessons/lesson-028-slurm-batch-job-operations.md) — resource-bounded sbatch scripts, queue inspection, accounting and pending/failure diagnosis.
 
 ## Repository map
 
