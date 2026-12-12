@@ -6,6 +6,8 @@
 **Environment:** Windows PowerShell 5.1 on Windows 11; local JSON-only exercise, no Control-M server required  
 **Version assumptions:** The object model and CLI references below use BMC Control-M Automation API 9.0.21 documentation. Check the documentation shipped with your installed release before applying syntax to a different version.
 
+> <small>**Key terms (quick reference):** Control-M (BMC workload automation scheduler); batch job (non-interactive scheduled task); dependency (prerequisite for another job); Flow (linked job sequence); JSON (JavaScript Object Notation); CLI (Command-Line Interface); waiting status (scheduler holds a job pending prerequisite/resource).</small>
+
 ## Objective
 
 Build and locally validate a small three-job Control-M flow, then practise diagnosing why a downstream job is waiting.
