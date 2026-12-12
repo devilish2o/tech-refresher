@@ -8,6 +8,8 @@
 
 > **Safety:** Use your local Debian workstation or a disposable VM, not your VPS or any production/shared server. This lesson is deliberately read-only with respect to running services. We will create and validate a unit file under your home directory, but we will not install, enable, start, stop, restart or reload any service.
 
+> <small>**Key terms (quick reference):** systemd (Linux service and system manager); unit (configuration describing a service or other managed resource); journal (systemd's central log); PID (Process ID, identifier for a running process); WSL (Windows Subsystem for Linux, Linux environment on Windows); offline validation (checking configuration without activating it).</small>
+
 ## Objective
 
 Practise a repeatable first-response workflow for a failed or unhealthy systemd service:
