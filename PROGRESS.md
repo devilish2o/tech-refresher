@@ -90,7 +90,7 @@ Lesson delivered; learner has not yet reported execution. Planned work is read-o
 | 025 | AWS CloudWatch Logs Insights: incident investigation | Delivered (2026-12-09); GitHub lesson and README link published; completion pending |
 | 026 | Terraform: end-to-end AWS infrastructure operations | Delivered (2026-12-09); completion pending |
 | 027 | Warewulf v4: node registry, profiles and image provisioning | Delivered (2026-12-09); completion pending; file needs verification/restoration |\n| 028 | Slurm: submit, monitor and troubleshoot a batch workload | Delivered (2026-12-10); completion pending |
-| 028 | Slurm workload manager: partitions, batch scripts, queue monitoring, accounting and operational troubleshooting | Delivered (2026-12-10); completion pending |
+| 028 | Slurm workload manager: partitions, batch scripts, queue monitoring, accounting and operational troubleshooting | Delivered (2026-12-10); completion pending |\n| 029 | Jenkins Declarative Pipeline: resilience, failure handling and artifact promotion | Delivered and published (2026-12-12); completion pending |
 
 ## Lessons 023–024 — restored to the repository
 
@@ -119,7 +119,7 @@ These lessons were previously delivered in chat under conflicting numbers. They 
 - [ ] Linux and Windows diagnostics
 - [ ] Networking, TLS and defensive security
 - [ ] MATLAB refresh
-- [ ] Git, observability and incident response
+- [ ] Git, observability and incident response (Grafana and OpenTelemetry added to rotation; dedicated lessons and integrated labs planned)
 - [ ] Warewulf HPC cluster provisioning
 - [ ] Slurm workload scheduling and operations (Lesson 028 delivered; completion pending)
 
