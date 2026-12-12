@@ -4,6 +4,8 @@
 **Duration:** 30 minutes  
 **Version assumptions:** AWS CLI v2; EC2 current API. Commands are identical in Windows PowerShell 5.1+ and Linux Bash.
 
+> <small>**Key terms (quick reference):** AWS (Amazon Web Services); EC2 (Elastic Compute Cloud, virtual-machine service); AMI (Amazon Machine Image, launch template); EBS (Elastic Block Store, persistent block storage); AZ (Availability Zone); IAM (Identity and Access Management); SSM (Systems Manager, fleet management); status check (AWS instance/platform health signal).</small>
+
 ## Objective
 
 Perform a safe operational review of EC2 without launching, stopping, starting or terminating anything. Build an instance inventory, inspect EC2 status checks and EBS attachments, and decide which lifecycle action is appropriate for common incidents.
