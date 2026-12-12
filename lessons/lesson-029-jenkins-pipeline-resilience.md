@@ -4,6 +4,8 @@
 **Duration:** 30 minutes  
 **Assumptions:** Jenkins 2.x, Pipeline: Declarative plugin, Linux agent. On Windows agents, use `bat` instead of `sh`. Run only in a disposable repository/agent.
 
+> <small>**Key terms (quick reference):** Jenkins (automation server); Declarative Pipeline (pipeline-as-code in Jenkinsfile); CI/CD (Continuous Integration and Continuous Delivery/Deployment); stage (named pipeline section); agent (executor where steps run); retry (bounded repetition); timeout (stop after time limit); artifact promotion (move same tested build across environments); rollback (restore prior known-good version).</small>
+
 ## Objective
 
 Harden a build-and-test pipeline, retain diagnostic evidence after failure, and ensure deployment cannot proceed unless validation succeeds.
