@@ -46,7 +46,9 @@ Core rotation: Jenkins and CI/CD; Java WAR builds with Maven/Ant; Python automat
 - [Lesson 026 — Terraform: end-to-end AWS infrastructure operations](lessons/lesson-026-terraform-aws-end-to-end-operations.md) — module/environment structure, local lifecycle simulation, S3 remote state and locking, drift response, CI/CD approval, validation and recovery.
 - [Lesson 027 — Warewulf v4: node registry, profiles and image provisioning](lessons/lesson-027-warewulf-v4.md) — HPC cluster provisioning concepts and operations. (File path listed in progress; verify/restore if absent.)
 - [Lesson 028 — Slurm: submit, monitor and troubleshoot a batch workload](lessons/lesson-028-slurm-batch-job-operations.md) — resource-bounded sbatch scripts, queue inspection, accounting and pending/failure diagnosis.
-- [Lesson 029 — Jenkins Declarative Pipeline: resilience, failure handling and artifact promotion](lessons/lesson-029-jenkins-pipeline-resilience.md) — bounded execution, safe retries, test gates, failure evidence and a disposable local deployment.\n\n**Observability added to the rotation:** Grafana (dashboards, Prometheus/PromQL, alerting and SLI/SLO views), OpenTelemetry (instrumentation, traces/metrics/logs, OTLP, Collector pipelines, context propagation and sampling), plus integrated service-instrumentation-to-dashboard troubleshooting labs.
+- [Lesson 029 — Jenkins Declarative Pipeline: resilience, failure handling and artifact promotion](lessons/lesson-029-jenkins-pipeline-resilience.md) — bounded execution, safe retries, test gates, failure evidence and a disposable local deployment.
+
+**Observability added to the rotation:** Grafana (dashboards, Prometheus/PromQL, alerting and SLI/SLO views), OpenTelemetry (instrumentation, traces/metrics/logs, OTLP, Collector pipelines, context propagation and sampling), plus integrated service-instrumentation-to-dashboard troubleshooting labs.
 
 ## Repository map
 
