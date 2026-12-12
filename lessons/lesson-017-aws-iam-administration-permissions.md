@@ -4,6 +4,8 @@
 **Duration:** 30 minutes  
 **Status:** In progress from 2026-11-30; completion checkpoint pending
 
+> <small>**Key terms (quick reference):** IAM (Identity and Access Management); Identity Center (central AWS workforce access); trust policy (who may assume a role); permissions policy (actions a role may perform); role (temporary permissions assumed by a user/service); MFA (Multi-Factor Authentication); SCP (Service Control Policy); KMS (Key Management Service); ARN (Amazon Resource Name).</small>
+
 ## Objective
 
 Be able to explain and safely inspect how a person or workload gets AWS access, distinguish **who may assume a role** from **what that role may do**, and test a proposed permission policy before attaching it.
