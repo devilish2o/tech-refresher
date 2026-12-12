@@ -3,6 +3,8 @@
 > **Status:** Delivered; learner completion pending.
 >
 
+> <small>**Key terms (quick reference):** Python `subprocess` (module for launching external programs); process (running program); exit code (command result, often zero means success); timeout (maximum run duration); retry (repeat after transient error, not every failure); stdout (standard output); stderr (standard error); CLI (Command-Line Interface).</small>
+
 ## Objective
 
 Implement a reusable command runner that executes external tools without a shell, enforces a timeout, captures diagnostics, distinguishes execution failures and demonstrates why retry policy must account for idempotency.
