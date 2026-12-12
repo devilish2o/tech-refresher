@@ -8,6 +8,8 @@
 
 > **Safety:** Run this only against the local test server created below. The script performs HTTP GET requests only. Do not add credentials, tokens or customer URLs. It does not disable TLS certificate validation.
 
+> <small>**Key terms (quick reference):** HTTP (Hypertext Transfer Protocol, web request/response protocol); GET (HTTP method used to retrieve a resource); health check (automated test of service availability); JSON (JavaScript Object Notation, structured text data); TLS (Transport Layer Security, encrypted and authenticated connection); timeout (maximum wait before a request is abandoned); retry (repeat an operation after a transient failure).</small>
+
 ## Objective
 
 Build a small command-line health checker that behaves predictably in automation:
