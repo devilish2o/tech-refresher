@@ -6,6 +6,8 @@
 **Assumptions:** Terraform CLI 1.4+ (for built-in terraform_data), AWS CLI v2, PowerShell 5.1+ or Bash. Pin the AWS provider version tested by your team.  
 **Safety:** The executable lab is local-only and creates no AWS resources. AWS deployment snippets are review examples only. Do not run apply against AWS in this lesson. The learner's small AWS budget is not permission to create billable resources.
 
+> <small>**Key terms (quick reference):** Terraform (Infrastructure as Code tool); AWS (Amazon Web Services); CI/CD (Continuous Integration and Continuous Delivery/Deployment); environment (Dev/Test/Prod context); module (reusable Terraform configuration); remote state (state stored in shared backend); locking (prevents simultaneous state writes); drift (difference between declared and real infrastructure).</small>
+
 ## Objective
 
 Connect Terraform configuration, modules, state, planning, change approval, drift response and CI/CD into one operational workflow. Practise without risking the AWS learning account.
