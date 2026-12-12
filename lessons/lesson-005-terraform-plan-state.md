@@ -5,6 +5,8 @@
 **Environment:** PEACEKEEPER, Debian 13, Bash and Vim  
 **Version assumption:** Terraform CLI 1.4.0 or later. The `terraform_data` resource was introduced in 1.4. This lab was checked against the current HashiCorp documentation on 2026-11-16.
 
+> <small>**Key terms (quick reference):** Terraform (Infrastructure as Code tool); HCL (HashiCorp Configuration Language, Terraform's configuration syntax); plan (preview of proposed infrastructure changes); state (Terraform's record of managed resources); drift (difference between declared configuration/state and actual environment); CLI (Command-Line Interface).</small>
+
 ## Objective
 
 Practise a safe Terraform change lifecycle without connecting to a cloud account or installing a provider:
