@@ -8,6 +8,8 @@
 
 > This lesson continues from Lesson 001. You need the `war-refresher` Maven project and a successful local `mvn -B -ntp clean verify` build. If you have not finished Lesson 001, first create and verify that project. Use a disposable Jenkins instance only; do not change a production or shared controller.
 
+> <small>**Key terms (quick reference):** Jenkins (automation server for build/test/deploy pipelines); CI/CD (Continuous Integration and Continuous Delivery/Deployment); LTS (Long-Term Support release); controller (coordinates Jenkins jobs); agent (executes build steps); Freestyle (UI-configured job); Declarative Pipeline (pipeline defined as code in a Jenkinsfile); WAR (Java web-app archive).</small>
+
 ## Objective
 
 Run the same Maven WAR build in two Jenkins job models:
