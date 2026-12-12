@@ -5,6 +5,8 @@
 **Environment:** Windows 11, PowerShell, with Docker Desktop already installed  
 **Version assumptions:** Docker Engine 23+ (BuildKit default), Java 21, Maven 3.9 image. Official image tags checked 2026-11-17.
 
+> <small>**Key terms (quick reference):** Docker (container build/runtime platform); image (template for containers); multi-stage build (separate build and runtime stages); JDK/JRE (Java development tools/runtime); UID/GID (user/group numeric IDs); SBOM (Software Bill of Materials); non-root (without administrator privileges).</small>
+
 ## Objective
 
 Build a small Java application into a container with a multi-stage Dockerfile, then run it with restricted runtime settings.
