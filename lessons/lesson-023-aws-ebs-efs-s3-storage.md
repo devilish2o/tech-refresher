@@ -5,6 +5,8 @@
 **Status:** Delivered; learner completion pending  
 **Assumptions:** AWS CLI v2, PowerShell 5.1+ or Bash; example Region `us-east-2`. Read-only inspection only; no resources created or modified.
 
+> <small>**Key terms (quick reference):** S3 (Simple Storage Service, object storage); EBS (Elastic Block Store, EC2 block volumes); EFS (Elastic File System, shared managed file storage); NFS (Network File System protocol); AZ (Availability Zone); RTO (Recovery Time Objective, target restore time); RPO (Recovery Point Objective, acceptable data-loss interval); snapshot (point-in-time storage backup).</small>
+
 ## Objective
 
 Select the appropriate AWS storage service and inspect protection, attachment and recovery configuration. Practise distinguishing backup from replication and storage durability from application-level recoverability.
