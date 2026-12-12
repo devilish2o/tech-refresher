@@ -6,6 +6,8 @@
 **Environment:** Windows PowerShell 5.1 on RANGER; isolated local directory  
 **Version assumptions:** Apache Ant 1.10.x and JDK 11 or newer. The `release` attribute of Ant's `javac` task requires Ant 1.9.8+ and JDK 9+. This lab has no third-party dependencies and does not deploy to an application server.
 
+> <small>**Key terms (quick reference):** Apache Ant (Java build tool using explicit XML task recipes); Maven (Java build tool with conventions, dependencies and lifecycle); JDK (Java Development Kit); WAR (Web Application Archive); SHA-256 (cryptographic file hash); classpath (locations Java searches for classes/libraries); manifest (archive metadata).</small>
+
 ## Objective
 
 Build a small static web application WAR with Ant, compile one Java helper class, run a smoke test, inspect the archive layout, and verify its SHA-256 checksum.
