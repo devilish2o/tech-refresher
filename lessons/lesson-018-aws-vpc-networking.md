@@ -5,6 +5,8 @@
 **Status:** Delivered 2026-11-29; completion checkpoint pending  
 **Version assumptions:** AWS VPC current model; AWS CLI v2. Commands use the standard EC2 API and are equivalent in Windows PowerShell 5.1+ and Linux Bash.
 
+> <small>**Key terms (quick reference):** VPC (Virtual Private Cloud, isolated AWS network); CIDR (Classless Inter-Domain Routing, IP-range notation); subnet (address range inside VPC); AZ (Availability Zone); IGW (Internet Gateway); NAT (Network Address Translation); SG (Security Group, stateful resource firewall); NACL (Network Access Control List, stateless subnet firewall); route table (traffic next-hop rules).</small>
+
 ## Objective
 
 Trace the network path for a hypothetical workload in an existing VPC. Practise reading VPC CIDRs, subnet placement, route-table associations, Internet Gateway/NAT targets, security-group rules and network ACLs. By the end, explain why a subnet is public, private or isolated, and identify which layer could block a connection.
