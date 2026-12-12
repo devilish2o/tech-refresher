@@ -5,6 +5,8 @@
 > **Domain:** AWS application delivery, resilience and operations
 > **Assumptions:** AWS CLI v2; PowerShell 5.1+ on Windows; Bash on Linux. Read-only inspection only. No resources created or modified.
 
+> <small>**Key terms (quick reference):** Route 53 (AWS DNS and traffic-routing service); DNS (Domain Name System); ELB (Elastic Load Balancing); ALB (Application Load Balancer, HTTP-aware distribution); NLB (Network Load Balancer, transport-level distribution); ASG (Auto Scaling Group, maintains EC2 capacity); TTL (Time To Live, DNS cache duration); TLS (Transport Layer Security).</small>
+
 ## Objective
 
 Trace a web request from DNS to a load balancer and application target, understand the different health-check layers, and inspect how an Auto Scaling Group (ASG) is attached to a target group. Identify likely failure points without provisioning billable infrastructure.
