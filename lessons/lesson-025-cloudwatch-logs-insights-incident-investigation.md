@@ -5,6 +5,8 @@
 **Status:** Delivered; learner completion pending  
 **Assumptions:** Current CloudWatch Logs Insights Query Language (Logs Insights QL), AWS CLI v2. Use a synthetic dataset or an authorised non-production log group. No resources are created or modified.
 
+> <small>**Key terms (quick reference):** CloudWatch (AWS monitoring/logging service); Logs Insights (query engine for log events); API (Application Programming Interface); HTTP status (response code for a web request); latency (response time); synthetic data (invented test records); incident triage (structured evidence gathering to locate failure).</small>
+
 ## Objective
 
 Use Logs Insights QL to find application errors, rank slow requests, aggregate failure counts and construct a concise incident timeline. Practise separating observed symptoms from proven root cause and keeping queries scoped to reduce scan cost.
