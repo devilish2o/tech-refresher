@@ -5,6 +5,8 @@
 **Environment:** Windows 11 PowerShell, Docker Desktop using Linux containers, `kind` and `kubectl`  
 **Version assumptions:** Kubernetes `apps/v1` Deployment API; a `kubectl` client compatible with the cluster (within the supported version-skew policy); `kind` using its default node image. The example NGINX tags below were checked against the Docker Official Image listing on 2026-11-18. They are lab tags, not production pinning guidance.
 
+> <small>**Key terms (quick reference):** Kubernetes (container orchestration); kind (local Kubernetes-in-Docker); Deployment (maintains app replicas); Pod (smallest deployable workload unit); readiness probe (checks whether traffic should be sent); rollout/rollback (progressive update/restore previous version); YAML (configuration format); OOM (Out Of Memory).</small>
+
 ## Objective
 
 Operate a disposable one-node Kubernetes cluster and practise a controlled Deployment update with health checks and rollback.
