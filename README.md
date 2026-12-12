@@ -64,6 +64,17 @@ Core rotation: Jenkins and CI/CD; Java WAR builds with Maven/Ant; Python automat
 
 Every AWS lesson that includes command-line work must provide **both Windows PowerShell and Linux shell (Bash) equivalents**, either side by side or in clearly labelled subsections. Keep the operations and expected results equivalent. State prerequisites (AWS CLI, Python, jq, etc.), shell/version assumptions and platform-specific differences. If a task is console-only, say so rather than inventing a CLI equivalent. Reuse the same synthetic inputs/placeholders where practical. Keep cloud actions read-only or disposable, cost-aware and explicitly approved.
 
+## Public learning-documentation standard
+
+This repository is public and is intended to help learners as well as experienced practitioners. **Define technical terms and acronyms on first use in each lesson or document**: give the expanded name and a short plain-language explanation when useful. For example, write “AWS (Amazon Web Services, a cloud platform)”, “EC2 (Elastic Compute Cloud, AWS's virtual-machine service)”, and “EBS (Elastic Block Store, persistent block storage for EC2)”. Do not assume readers know product names, abbreviations, command flags or architecture jargon.
+
+- Explain a term briefly where it first matters; avoid dumping a glossary that interrupts the lesson.
+- Include a compact glossary or “Key terms” section for lessons with many new concepts.
+- Keep explanations accurate and accessible, without oversimplifying important operational distinctions.
+- Expand acronyms on first mention in the lesson body, not only in the title or link text.
+- When referring to a service such as AWS EC2, EBS, VPC or IAM, briefly say what it does and how it relates to the task.
+- Apply the same standard to queue topics, lab instructions, README entries and supporting public documentation.
+
 ## Ground rules
 
 1. Prefer official documentation and current versions; check compatibility before using commands.
