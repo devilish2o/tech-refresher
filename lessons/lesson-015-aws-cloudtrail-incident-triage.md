@@ -4,6 +4,8 @@
 **Duration:** 30 minutes  
 **Assumptions:** Windows PowerShell 5.1 or PowerShell 7. No AWS account, CLI, credentials, or cloud resources are required. This exercise uses synthetic CloudTrail-shaped records only.
 
+> <small>**Key terms (quick reference):** AWS (Amazon Web Services); CloudTrail (records AWS API/account activity); S3 (Simple Storage Service); AccessDenied (authorization failure); IAM (Identity and Access Management); ARN (Amazon Resource Name); UTC (Coordinated Universal Time); KMS (Key Management Service for encryption keys); STS (Security Token Service, temporary credentials); data event (detailed activity on resources such as S3 objects).</small>
+
 ## Objective
 
 Triage S3 object-access events and decide whether observed denials are consistent with the least-privilege policy from Lesson 014. Practise distinguishing CloudTrail management events from data events, extracting useful fields, and avoiding the mistake of treating every AccessDenied as an IAM identity-policy failure.
