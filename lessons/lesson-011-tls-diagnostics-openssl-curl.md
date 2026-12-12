@@ -6,6 +6,8 @@
 **Environment:** Debian 12 on the user's own VPS; read-only outbound checks to the reserved public test hostname `example.com:443`  
 **Version assumptions:** Debian 12 ships OpenSSL 3.0; commands use OpenSSL 3.x and a modern curl build. Check local versions because vendor builds can differ.
 
+> <small>**Key terms (quick reference):** DNS (Domain Name System); TCP (Transmission Control Protocol); TLS (Transport Layer Security); SNI (Server Name Indication, hostname in TLS handshake); SAN (Subject Alternative Name, certificate identities); CA (Certificate Authority); OpenSSL (cryptography/TLS toolkit); curl (HTTP command-line client).</small>
+
 ## Objective
 
 Build a layered diagnosis for an HTTPS connection without weakening certificate validation. Distinguish name resolution, TCP reachability, TLS negotiation, certificate-chain/hostname verification and the HTTP response.
