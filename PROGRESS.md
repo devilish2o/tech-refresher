@@ -120,6 +120,8 @@ These lessons were previously delivered in chat under conflicting numbers. They 
 - [ ] Networking, TLS and defensive security
 - [ ] MATLAB refresh
 - [ ] Git, observability and incident response (Grafana and OpenTelemetry added to rotation; dedicated lessons and integrated labs planned)
+- [ ] JS7 JobScheduler — workflow design, calendars, agents, resources, dependencies, monitoring, retries and recovery
+- [ ] SFTPGo — SFTP/FTP/WebDAV services, users, virtual folders, storage backends, permissions, event hooks, auditing and hardening
 - [ ] Warewulf HPC cluster provisioning
 - [ ] Slurm workload scheduling and operations (Lesson 028 delivered; completion pending)
 
