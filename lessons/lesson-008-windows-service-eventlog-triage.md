@@ -6,6 +6,8 @@
 **Environment:** Windows 11, using the built-in Windows PowerShell 5.1; normal, non-elevated session  
 **Version assumptions:** The commands use inbox Windows PowerShell 5.1 cmdlets and the Windows CIM/WMI service provider. They also work in PowerShell 7 on Windows, but the examples are written for 5.1.
 
+> <small>**Key terms (quick reference):** Windows Service (background process managed by Windows); Event Log (central event records); SCM (Service Control Manager); CIM (Common Information Model for system management); WMI (Windows Management Instrumentation); DNS (Domain Name System, resolves names); triage (initial evidence-based diagnosis).</small>
+
 ## Objective
 
 Practise a safe first-response workflow for a Windows service incident:
