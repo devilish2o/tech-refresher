@@ -47,6 +47,7 @@ Core rotation: Jenkins and CI/CD; Java WAR builds with Maven/Ant; Python automat
 - [Lesson 027 — Warewulf v4: node registry, profiles and image provisioning](lessons/lesson-027-warewulf-v4.md) — HPC cluster provisioning concepts and operations. (File path listed in progress; verify/restore if absent.)
 - [Lesson 028 — Slurm: submit, monitor and troubleshoot a batch workload](lessons/lesson-028-slurm-batch-job-operations.md) — resource-bounded sbatch scripts, queue inspection, accounting and pending/failure diagnosis.
 - [Lesson 029 — Jenkins Declarative Pipeline: resilience, failure handling and artifact promotion](lessons/lesson-029-jenkins-pipeline-resilience.md) — bounded execution, safe retries, test gates, failure evidence and a disposable local deployment.
+- [Lesson 030 — JS7 JobScheduler: model a reliable file-processing workflow](lessons/lesson-030-js7-workflow-design.md) — JOC Cockpit/Controller/Agent responsibilities, Orders, schedules/calendars, dependencies, concurrency and safe recovery.
 
 **Observability added to the rotation:** Grafana (dashboards, Prometheus/PromQL, alerting and SLI/SLO views), OpenTelemetry (instrumentation, traces/metrics/logs, OTLP, Collector pipelines, context propagation and sampling), plus integrated service-instrumentation-to-dashboard troubleshooting labs.
 
