@@ -5,6 +5,8 @@
 **Level:** Experienced infrastructure engineer  
 **Assumptions:** JS7 JobScheduler terminology and architecture as documented by SOS GmbH; this is a design-and-operations lab and does not require JS7 to be installed.
 
+> <small>**Key terms (quick reference):** JS7 JobScheduler (SOS workflow/job scheduling platform); JOC Cockpit (web interface for JS7 operations and monitoring); Controller (coordinates workflow orders and schedules); Agent (executes jobs on managed hosts); Order (runtime instance of a workflow); workflow (jobs connected by dependencies); calendar/schedule (rules for when jobs may start); recovery (safe continuation or rerun after failure); idempotent (repeated action has no unintended additional effect).</small>
+
 ## Objective
 
 Design a small, restart-safe JS7 workflow for a daily inbound-file process. By the end, distinguish the JS7 JOC Cockpit, Controller, Agent, Workflow, Job and Order, and define how scheduling, dependencies, concurrency and failure recovery fit together.
