@@ -4,6 +4,8 @@
 **Duration:** 30 minutes  
 **Environment:** Windows PowerShell; AWS account access is optional. No AWS resources are created.
 
+> <small>**Key terms (quick reference):** AWS (Amazon Web Services, cloud platform); IAM (Identity and Access Management); S3 (Simple Storage Service, object storage); least privilege (only required permissions); policy (rules allowing/denying actions); ARN (Amazon Resource Name); SCP (Service Control Policy, organization guardrail); explicit Deny takes precedence over Allow.</small>
+
 ## Objective
 
 Write and inspect an identity-based IAM policy that permits a workload to list and read only objects under one S3 bucket's `reports/` prefix. Validate the JSON locally, then (if you have permitted AWS console access) simulate the policy without attaching it to an identity or making an S3 request.
