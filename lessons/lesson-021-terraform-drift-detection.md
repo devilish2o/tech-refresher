@@ -3,6 +3,8 @@
 > **Status:** Delivered; learner completion pending.
 >
 
+> <small>**Key terms (quick reference):** Terraform (Infrastructure as Code tool); drift (difference between expected and actual infrastructure); refresh (update Terraform's view of real resources); plan (proposed changes); state (configuration-to-resource mapping); out-of-band change (manual change outside Terraform); reconciliation (restore intended configuration).</small>
+
 ## Objective
 
 Use refresh-only planning to inspect out-of-band changes, distinguish remote drift from configuration changes, and choose whether to reconcile state or restore the declared configuration. No cloud provider or real infrastructure is required.
