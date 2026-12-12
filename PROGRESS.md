@@ -91,6 +91,7 @@ Lesson delivered; learner has not yet reported execution. Planned work is read-o
 | 026 | Terraform: end-to-end AWS infrastructure operations | Delivered (2026-12-09); completion pending |
 | 027 | Warewulf v4: node registry, profiles and image provisioning | Delivered (2026-12-09); completion pending; file needs verification/restoration |\n| 028 | Slurm: submit, monitor and troubleshoot a batch workload | Delivered (2026-12-10); completion pending |
 | 028 | Slurm workload manager: partitions, batch scripts, queue monitoring, accounting and operational troubleshooting | Delivered (2026-12-10); completion pending |\n| 029 | Jenkins Declarative Pipeline: resilience, failure handling and artifact promotion | Delivered and published (2026-12-12); completion pending |
+| 030 | JS7 JobScheduler: reliable file-processing workflow design and recovery | Delivered and published (2026-12-12); completion pending |
 
 ## Lessons 023–024 — restored to the repository
 
@@ -120,7 +121,7 @@ These lessons were previously delivered in chat under conflicting numbers. They 
 - [ ] Networking, TLS and defensive security
 - [ ] MATLAB refresh
 - [ ] Git, observability and incident response (Grafana and OpenTelemetry added to rotation; dedicated lessons and integrated labs planned)
-- [ ] JS7 JobScheduler — workflow design, calendars, agents, resources, dependencies, monitoring, retries and recovery
+- [ ] JS7 JobScheduler — Lesson 030 delivered (workflow design, calendars, agents, resources, dependencies, retries and recovery); completion pending
 - [ ] SFTPGo — SFTP/FTP/WebDAV services, users, virtual folders, storage backends, permissions, event hooks, auditing and hardening
 - [ ] Warewulf HPC cluster provisioning
 - [ ] Slurm workload scheduling and operations (Lesson 028 delivered; completion pending)
@@ -128,7 +129,7 @@ These lessons were previously delivered in chat under conflicting numbers. They 
 ## Scheduling guidance
 
 - Lesson 016 was confirmed complete by the learner on 2026-11-30. Lesson 017 is in progress; Lesson 018 follows only after Lesson 017 completion. Keep root MFA and IAM Identity Center MFA enforcement as explicit security follow-up checks. Do not skip ahead or treat delivered documentation as learner completion. Do not restart at account registration: the user already has an AWS account.
-- Keep the curriculum numbering continuous. Lessons 019–021 are numbered practice lessons; AWS capstone Lesson 026 is delivered, Lesson 027 is Warewulf, and Lesson 028 is Slurm.
+- Keep the curriculum numbering continuous. Lessons 019–021 are numbered practice lessons; AWS capstone Lesson 026 is delivered, Lesson 027 is Warewulf, Lesson 028 is Slurm, Lesson 029 is Jenkins resilience, and Lesson 030 is JS7 workflow design.
 - Give AWS increased weight across the rotation, pairing lessons with Terraform, IAM/security, networking, observability and CI/CD where useful. Warewulf and Slurm are now queued as HPC topics in the broader rotation.
 - Every AWS command-based lesson must include aligned PowerShell and Linux Bash commands, prerequisites, expected output and platform-specific differences.
 - Prefer free/local simulations or read-only inspection. Identify cost-bearing AWS resources and cleanup steps. Do not create paid resources without explicit user approval.
