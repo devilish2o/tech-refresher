@@ -8,6 +8,8 @@
 
 > This guide is self-contained: it tells you what to install, where to create each file, which directory to run commands from, and what success looks like. If Java and Maven are already installed, verify them and skip the installation steps.
 
+> <small>**Key terms (quick reference):** JDK (Java Development Kit, tools to compile and build Java apps); WAR (Web Application Archive, deployable Java web-app package); Maven (Java build and dependency tool); Servlet API (Java web-request interface); SHA-256 (cryptographic hash used to check file integrity); `provided` scope (dependency supplied by the runtime rather than bundled).</small>
+
 ## Objective
 
 Create a small Java web application, compile it and package it as a versioned WAR. Inspect the archive and calculate its SHA-256 checksum. Refresh the Maven lifecycle, dependency scope and artifact-promotion concepts.
