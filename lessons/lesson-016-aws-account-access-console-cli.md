@@ -6,6 +6,8 @@
 **Status:** Completed by learner confirmation on 2026-11-30. Root-account MFA and IAM Identity Center MFA enforcement remain separate security follow-up checks.  
 **Safety:** Existing account only. This lesson is read-only; do not create cloud resources or access keys.
 
+> <small>**Key terms (quick reference):** AWS (Amazon Web Services); CLI (Command-Line Interface); MFA (Multi-Factor Authentication); IAM (Identity and Access Management); STS (Security Token Service, temporary credentials/identity checks); SSO (Single Sign-On); EC2 (Elastic Compute Cloud, virtual machines); VPC (Virtual Private Cloud, isolated network); EBS (Elastic Block Store, persistent block storage); SCP (Service Control Policy).</small>
+
 ## Objective
 
 Safely access the user's existing AWS account, identify the active identity and Region, verify AWS CLI v2, authenticate using an approved method, call STS to confirm identity, and inspect billing/cost controls.
