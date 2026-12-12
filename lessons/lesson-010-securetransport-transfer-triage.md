@@ -6,6 +6,8 @@
 **Environment:** Windows PowerShell 5.1 on Windows 11; local synthetic-data exercise, no SecureTransport server required  
 **Version assumptions:** SecureTransport 5.5 on-premises Administrator Guide, current documentation updated October 2026. UI labels and log locations can differ in earlier releases and deployment models. File Tracking is available on SecureTransport Server, not Edge.
 
+> <small>**Key terms (quick reference):** Axway SecureTransport (managed file-transfer platform); MFT (Managed File Transfer); TM (Transaction Manager, processes transfer events/routing); SFTP (SSH File Transfer Protocol); FTPS (FTP protected by TLS); AS2 (secure business-file exchange over HTTP); PeSIT (enterprise file-transfer protocol); SSH (Secure Shell); host-key verification (validates remote SSH identity).</small>
+
 ## Objective
 
 Trace a managed-file-transfer incident across the protocol, Transaction Manager (TM), routing and outbound-delivery stages. Practise separating a successful inbound transfer from a failed downstream delivery, and correlate evidence without assuming that one log line tells the whole story.
