@@ -3,6 +3,8 @@
 > **Status:** Delivered; learner completion pending.
 >
 
+> <small>**Key terms (quick reference):** AWS IAM Identity Center (central workforce access/sign-in); SSO (Single Sign-On); AWS CLI (AWS Command-Line Interface); profile (named CLI configuration/credential context); MFA (Multi-Factor Authentication); STS (Security Token Service, temporary role credentials); ARN (Amazon Resource Name).</small>
+
 ## Objective
 
 Configure a dedicated AWS CLI SSO profile, authenticate interactively, and verify the resulting temporary role identity without creating users, access keys, policies, or cloud resources.
