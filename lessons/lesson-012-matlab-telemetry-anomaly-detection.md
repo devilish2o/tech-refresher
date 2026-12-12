@@ -7,6 +7,8 @@
 
 **Compatibility note:** This lesson is written for GNU Octave. It deliberately avoids MATLAB-only features such as `timetable`, `table`, `readmatrix`, `writematrix` and `isoutlier`. It uses core Octave functions and a short, explicit rolling median/MAD detector so the logic is visible and portable.
 
+> <small>**Key terms (quick reference):** GNU Octave (open-source numerical computing environment with MATLAB-like syntax); telemetry (system measurements over time); anomaly (unexpected measurement); moving median (rolling median baseline); MAD (Median Absolute Deviation, robust spread measure); CSV (Comma-Separated Values); causal baseline (uses only current and prior samples).</small>
+
 ## Objective
 
 Build a small, reproducible telemetry-analysis job that generates synthetic CSV data, imports and validates it, detects latency/CPU/error-rate spikes using a causal moving-median and median-absolute-deviation (MAD) baseline, and exports a machine-readable anomaly report.
