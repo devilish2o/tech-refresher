@@ -179,6 +179,43 @@ python3 -m json.tool ec2-ops-policy.json >/dev/null && echo "Policy JSON valid"
 
 The policy file is identical on both platforms. PowerShell validates it with `ConvertFrom-Json`; Bash uses Python 3's standard-library JSON parser.
 
+### Important: prepare the CLI input-list file
+
+**Do not pass the raw policy object directly to `--policy-input-list`.** This AWS CLI parameter expects a JSON array whose items are policy documents represented as JSON strings. The raw `ec2-ops-policy.json` is a policy object, so passing it directly produces:
+
+```text
+InvalidInput: Policy input list item 1 has invalid content
+```
+
+Create a second file, `policy-input-list.json`, which wraps the policy document as a one-element array of JSON strings.
+
+**Windows — PowerShell:**
+
+```powershell
+$policy = Get-Content .\ec2-ops-policy.json -Raw | ConvertFrom-Json
+$policyString = ConvertTo-Json -InputObject $policy -Depth 20 -Compress
+ConvertTo-Json -InputObject @($policyString) -Depth 5 |
+    Set-Content .\policy-input-list.json -Encoding ascii
+
+Get-Content .\policy-input-list.json -Raw
+```
+
+**Linux — Bash:**
+
+```bash
+python3 -c 'import json, pathlib; p = pathlib.Path("ec2-ops-policy.json").read_text(); pathlib.Path("policy-input-list.json").write_text(json.dumps([p]))'
+```
+
+The generated file should have this structure (the policy JSON is escaped inside the string):
+
+```json
+[
+  "{\\"Version\\":\\"2012-10-17\\",...}"
+]
+```
+
+Keep both files in the lab directory. The original file remains the readable policy; the second is the AWS CLI parameter format.
+
 ## 4. Simulate permissions — do not run the EC2 actions
 
 **Prerequisites:** AWS CLI v2 installed and signed in to the intended learning account/profile; permission to call `iam:SimulateCustomPolicy`. Check the CLI with `aws --version`. The IAM simulator makes a signed IAM API request, but it does not perform the EC2 operation or create billable resources.
@@ -186,13 +223,13 @@ The policy file is identical on both platforms. PowerShell validates it with `Co
 Run each command from the `iam-ops-lab` directory. These commands are identical in PowerShell and Bash:
 
 ```sh
-aws iam simulate-custom-policy --policy-input-list file://ec2-ops-policy.json --action-names ec2:DescribeInstances --resource-arns "*" --query "EvaluationResults[0].EvalDecision" --output text --region us-east-1 --no-cli-pager
+aws iam simulate-custom-policy --policy-input-list file://policy-input-list.json --action-names ec2:DescribeInstances --resource-arns "*" --query "EvaluationResults[0].EvalDecision" --output text --region us-east-1 --no-cli-pager
 
-aws iam simulate-custom-policy --policy-input-list file://ec2-ops-policy.json --action-names ec2:StartInstances --resource-arns "arn:aws:ec2:us-east-1:123456789012:instance/i-0123456789abcdef0" --query "EvaluationResults[0].EvalDecision" --output text --region us-east-1 --no-cli-pager
+aws iam simulate-custom-policy --policy-input-list file://policy-input-list.json --action-names ec2:StartInstances --resource-arns "arn:aws:ec2:us-east-1:123456789012:instance/i-0123456789abcdef0" --query "EvaluationResults[0].EvalDecision" --output text --region us-east-1 --no-cli-pager
 
-aws iam simulate-custom-policy --policy-input-list file://ec2-ops-policy.json --action-names ec2:StopInstances --resource-arns "arn:aws:ec2:us-east-1:123456789012:instance/i-0123456789abcdef0" --query "EvaluationResults[0].EvalDecision" --output text --region us-east-1 --no-cli-pager
+aws iam simulate-custom-policy --policy-input-list file://policy-input-list.json --action-names ec2:StopInstances --resource-arns "arn:aws:ec2:us-east-1:123456789012:instance/i-0123456789abcdef0" --query "EvaluationResults[0].EvalDecision" --output text --region us-east-1 --no-cli-pager
 
-aws iam simulate-custom-policy --policy-input-list file://ec2-ops-policy.json --action-names ec2:TerminateInstances --resource-arns "arn:aws:ec2:us-east-1:123456789012:instance/i-0123456789abcdef0" --query "EvaluationResults[0].EvalDecision" --output text --region us-east-1 --no-cli-pager
+aws iam simulate-custom-policy --policy-input-list file://policy-input-list.json --action-names ec2:TerminateInstances --resource-arns "arn:aws:ec2:us-east-1:123456789012:instance/i-0123456789abcdef0" --query "EvaluationResults[0].EvalDecision" --output text --region us-east-1 --no-cli-pager
 ```
 
 Expected decisions, in command order:
@@ -220,7 +257,7 @@ Without looking back, answer these:
 4. Why should an `AWSReservedSSO_...` role normally be changed through IAM Identity Center?
 5. Why is `iam:PassRole` not equivalent to receiving the role's permissions?
 
-**Cleanup (optional):** after keeping any notes you need, leave the lab directory and remove only the disposable folder.
+**Cleanup (optional):** after keeping any notes you need, leave the lab directory and remove only the disposable folder (including both JSON files).
 
 PowerShell:
 ```powershell
