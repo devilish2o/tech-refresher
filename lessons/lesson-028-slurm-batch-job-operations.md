@@ -4,6 +4,8 @@
 **Duration:** 30 minutes  
 **Assumption:** Slurm 23.x+ command concepts; current SchedMD docs are 26.11. Commands may vary slightly by cluster policy. No Slurm cluster is required for the script-design portion. Submit only to an authorised test partition on a real cluster.
 
+> <small>**Key terms (quick reference):** Slurm (cluster workload/resource scheduler); HPC (High-Performance Computing); `sbatch` (submit a batch script); job array (one submission for indexed repeated tasks); partition (scheduler queue/resource grouping); QoS (Quality of Service, priority/limits policy); pending (waiting for resources or policy); accounting (record of job usage/outcome); resource request (CPU, memory, time or GPU allocation).</small>
+
 ## Objective
 
 Turn a simple compute task into a properly resource-bounded Slurm batch job, then inspect its lifecycle and diagnose common pending/failure conditions.
