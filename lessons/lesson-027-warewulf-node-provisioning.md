@@ -5,6 +5,8 @@
 **Status:** Delivered; learner completion pending  
 **Assumptions:** Warewulf v4.6–4.7 concepts; Linux shell. This is a safe configuration-design exercise, not a live provisioning lab. Do not run DHCP/TFTP/PXE or change a cluster.
 
+> <small>**Key terms (quick reference):** Warewulf (HPC cluster provisioning and node-management system); HPC (High-Performance Computing); node registry (compute-node inventory); profile (reusable node configuration); image (OS/software template); overlay (configuration files applied to nodes); PXE (Preboot Execution Environment, network boot); DHCP (Dynamic Host Configuration Protocol, assigns network settings); TFTP (Trivial File Transfer Protocol, boot-file delivery); MAC (Media Access Control address).</small>
+
 ## Objective
 
 Model how Warewulf centrally provisions repeatable compute-node OS environments, and review a small node/profile/image design for consistency before any node boots.
