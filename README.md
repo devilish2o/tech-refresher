@@ -48,6 +48,7 @@ Core rotation: Jenkins and CI/CD; Java WAR builds with Maven/Ant; Python automat
 - [Lesson 028 — Slurm: submit, monitor and troubleshoot a batch workload](lessons/lesson-028-slurm-batch-job-operations.md) — resource-bounded sbatch scripts, queue inspection, accounting and pending/failure diagnosis.
 - [Lesson 029 — Jenkins Declarative Pipeline: resilience, failure handling and artifact promotion](lessons/lesson-029-jenkins-pipeline-resilience.md) — bounded execution, safe retries, test gates, failure evidence and a disposable local deployment.
 - [Lesson 030 — JS7 JobScheduler: model a reliable file-processing workflow](lessons/lesson-030-js7-workflow-design.md) — JOC Cockpit/Controller/Agent responsibilities, Orders, schedules/calendars, dependencies, concurrency and safe recovery.
+- [Lesson 031 — AWS IAM: test condition-based permissions with the policy simulator](lessons/lesson-031-iam-conditional-policy-simulation.md) — test Region and resource-tag conditions with synthetic context values; compare matching and mismatching requests.
 
 **Observability added to the rotation:** Grafana (dashboards, Prometheus/PromQL, alerting and SLI/SLO views), OpenTelemetry (instrumentation, traces/metrics/logs, OTLP, Collector pipelines, context propagation and sampling), plus integrated service-instrumentation-to-dashboard troubleshooting labs.
 
