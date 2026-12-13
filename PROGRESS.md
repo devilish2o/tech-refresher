@@ -135,3 +135,9 @@ These lessons were previously delivered in chat under conflicting numbers. They 
 - Prefer free/local simulations or read-only inspection. Identify cost-bearing AWS resources and cleanup steps. Do not create paid resources without explicit user approval.
 - Do not schedule new hands-on Control-M or Axway SecureTransport tutorials while the products are unavailable. A conceptual/simulated lesson requires the user's explicit request.
 - Every daily lesson remains independently achievable in 30 minutes. Longer labs are optional and must not be created automatically from a daily lesson.
+
+
+## Lesson 031 — AWS IAM condition-based policy simulation
+
+- Delivered and published (2026-12-13); learner completion pending.
+- Builds on the custom-policy simulator lab: tests `aws:RequestedRegion` and `ec2:ResourceTag/Environment` conditions with synthetic values; no live EC2 operations.
