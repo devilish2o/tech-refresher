@@ -49,6 +49,8 @@ Core rotation: Jenkins and CI/CD; Java WAR builds with Maven/Ant; Python automat
 - [Lesson 029 — Jenkins Declarative Pipeline: resilience, failure handling and artifact promotion](lessons/lesson-029-jenkins-pipeline-resilience.md) — bounded execution, safe retries, test gates, failure evidence and a disposable local deployment.
 - [Lesson 030 — JS7 JobScheduler: model a reliable file-processing workflow](lessons/lesson-030-js7-workflow-design.md) — JOC Cockpit/Controller/Agent responsibilities, Orders, schedules/calendars, dependencies, concurrency and safe recovery.
 - [Lesson 031 — AWS IAM: test condition-based permissions with the policy simulator](lessons/lesson-031-iam-conditional-policy-simulation.md) — test Region and resource-tag conditions with synthetic context values; compare matching and mismatching requests.
+- [Lesson 032 — Python: build a resilient external-command runner](lessons/lesson-032-python-resilient-command-runner.md) — capture stdout/stderr and exit codes; handle timeouts and launch failures safely.
+- [Lesson 033 — Terraform: review plans and detect infrastructure drift](lessons/lesson-033-terraform-plan-drift.md) — use a local terraform_data resource to inspect plan changes and detailed exit codes without cloud infrastructure.
 
 **Observability added to the rotation:** Grafana (dashboards, Prometheus/PromQL, alerting and SLI/SLO views), OpenTelemetry (instrumentation, traces/metrics/logs, OTLP, Collector pipelines, context propagation and sampling), plus integrated service-instrumentation-to-dashboard troubleshooting labs.
 
