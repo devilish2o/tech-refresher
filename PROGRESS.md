@@ -92,6 +92,9 @@ Lesson delivered; learner has not yet reported execution. Planned work is read-o
 | 027 | Warewulf v4: node registry, profiles and image provisioning | Delivered (2026-12-09); completion pending; file needs verification/restoration |\n| 028 | Slurm: submit, monitor and troubleshoot a batch workload | Delivered (2026-12-10); completion pending |
 | 028 | Slurm workload manager: partitions, batch scripts, queue monitoring, accounting and operational troubleshooting | Delivered (2026-12-10); completion pending |\n| 029 | Jenkins Declarative Pipeline: resilience, failure handling and artifact promotion | Delivered and published (2026-12-12); completion pending |
 | 030 | JS7 JobScheduler: reliable file-processing workflow design and recovery | Delivered and published (2026-12-12); completion pending |
+| 031 | AWS IAM condition-based policy simulation | Delivered and published (2026-12-13); completion pending |
+| 032 | Python resilient external-command runner | Delivered in chat; GitHub files published (2026-12-15); completion pending |
+| 033 | Terraform plan review and local drift/change detection | Delivered in chat; GitHub files published (2026-12-15); completion pending |
 
 ## Lessons 023–024 — restored to the repository
 
@@ -141,3 +144,9 @@ These lessons were previously delivered in chat under conflicting numbers. They 
 
 - Delivered and published (2026-12-13); learner completion pending.
 - Builds on the custom-policy simulator lab: tests `aws:RequestedRegion` and `ec2:ResourceTag/Environment` conditions with synthetic values; no live EC2 operations.
+
+## Lessons 032–033 — published to GitHub (2026-12-15)
+
+- Lesson 032 Python command runner: subprocess argument-list execution, stdout/stderr capture, exit-code handling, timeout and launch-error tests. Published as `lessons/lesson-032-python-resilient-command-runner.md`; delivered, learner completion pending.
+- Lesson 033 Terraform plan review: Terraform 1.4+ built-in `terraform_data`, local-only apply/state inspection, in-place release change and `-detailed-exitcode` values. Published as `lessons/lesson-033-terraform-plan-drift.md`; delivered, learner completion pending.
+- Both lesson files and the curriculum/progress references were committed. No learner exercise is marked complete without reported results.
