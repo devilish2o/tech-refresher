@@ -18,6 +18,15 @@ Select the appropriate AWS storage service and inspect protection, attachment an
 - EFS shared managed NFS filesystem, mount targets and network controls.
 - Recovery objectives, application consistency and storage-cost pitfalls.
 
+## For Dummies 🧸
+
+AWS offers three storage types for different jobs:
+- S3 is a warehouse for objects: files such as backups, images, logs and build artifacts. You access objects through an API, not as an ordinary disk mounted inside a server.
+- EBS is a hard disk for an EC2 virtual machine. It provides block storage, like attaching a disk to a computer. An EBS volume belongs to one Availability Zone at a time.
+- EFS is a shared network folder. Multiple Linux servers can mount the same managed filesystem using NFS.
+
+A snapshot is a point-in-time backup copy of a volume, but it does not automatically guarantee that a running database can be restored consistently. RPO asks how much data you can afford to lose; RTO asks how long recovery may take. Choose storage based on access pattern, sharing, recovery and cost.
+
 ## Timed plan
 
 | Time | Activity |
