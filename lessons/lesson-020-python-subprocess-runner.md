@@ -9,6 +9,17 @@
 
 Implement a reusable command runner that executes external tools without a shell, enforces a timeout, captures diagnostics, distinguishes execution failures and demonstrates why retry policy must account for idempotency.
 
+## For Dummies 🧸
+
+Python is the supervisor; a subprocess is a separate program that Python asks the operating system to start. For example, Python can launch Git, AWS CLI, Terraform or PowerShell.
+- The argument list is the program name plus its separate inputs. It is safer than building one long command string for a shell to interpret.
+- stdout is normal output; stderr is diagnostic/error output.
+- The exit code is the program's final status. Conventionally, 0 means success and non-zero means failure.
+- A timeout is a stopwatch: Python stops waiting when the allowed time is exceeded.
+- A retry means trying again. It is only safe when repeating the operation cannot create an unwanted side effect.
+
+Starting a program successfully does not mean the program itself succeeded. Check its exit code, output and failure type.
+
 ## Timed plan
 
 | Time | Activity |
