@@ -9,6 +9,20 @@
 
 Review a Terraform plan before applying it, distinguish in-place update from replacement, and use detailed exit codes for CI/CD plan detection.
 
+## For Dummies 🧸
+
+Think of Terraform as a building contractor working from an approved blueprint:
+- The .tf configuration is the blueprint describing what should exist.
+- State is the contractor's notebook recording which real objects are managed.
+- The plan is the proposed work list: create, update, replace or destroy.
+- Drift means the real building changed outside the approved blueprint/process.
+- In-place update modifies an existing object. Replacement removes it and creates another one, which can cause downtime or data loss depending on the resource.
+- terraform plan previews; it does not make the proposed infrastructure changes.
+- terraform apply performs changes after approval.
+- -detailed-exitcode gives automation a clear result: 0 means no changes, 1 means error, 2 means changes are waiting.
+
+A plan is like a quotation, not the work itself. Read it carefully before applying, especially when you see replacement or deletion. A saved plan can contain sensitive information, so protect it like a confidential deployment artifact.
+
 ## Timed plan
 
 | Time | Activity |
