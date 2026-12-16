@@ -9,6 +9,19 @@
 
 Configure a dedicated AWS CLI SSO profile, authenticate interactively, and verify the resulting temporary role identity without creating users, access keys, policies, or cloud resources.
 
+## For Dummies 🧸
+
+Think of AWS access like entering an office building:
+- IAM Identity Center is the central reception desk that checks who you are and which rooms you may enter.
+- SSO (Single Sign-On) lets you sign in through one organisation sign-in page instead of maintaining a separate password for every AWS account.
+- The access portal URL is the building's front door; the Identity Center Region is where that sign-in service is hosted. They are different settings.
+- An account assignment says which AWS account you may enter; a permission set says what you may do there.
+- An AWS CLI profile is a named set of instructions telling the CLI which sign-in setup and account context to use.
+- STS temporary credentials are like a time-limited visitor pass. They expire, unlike long-lived access keys.
+- get-caller-identity asks AWS, “Who am I currently acting as?” It verifies identity; it does not change anything.
+
+The flow is: sign in → choose an assigned account and permission set → receive temporary credentials → run authorised CLI commands.
+
 ## Timed plan
 
 | Time | Activity |
