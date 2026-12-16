@@ -20,6 +20,18 @@ Trace a web request from DNS to a load balancer and application target, understa
 - ASG launch template, desired/min/max capacity, Availability Zones and target-group integration.
 - DNS caching/TTL and why DNS failover is not instantaneous for every client.
 
+## For Dummies 🧸
+
+Follow what happens when someone opens your website:
+1. DNS / Route 53 is the internet's address book. It helps a browser find the service's network address.
+2. A load balancer is a traffic director. It receives requests and chooses a backend server.
+3. A listener is the port/protocol where the load balancer accepts traffic, such as HTTPS on port 443.
+4. A target group is the list of backend destinations, plus rules for checking whether they are healthy.
+5. An EC2 instance is one virtual machine running the application.
+6. An Auto Scaling Group maintains a desired number of instances and can replace unhealthy ones.
+
+An ALB understands HTTP and can route by hostname or URL path. An NLB works lower in the network stack and handles connections such as TCP. AWS may consider a VM reachable while its application is broken: identify which health layer is failing before restarting servers.
+
 ## Timed plan
 
 | Time | Task |
