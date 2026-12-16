@@ -8,6 +8,19 @@
 
 Build a small container image that runs as a non-root user, excludes local clutter from its build context, and exposes enough metadata to verify its runtime identity. Practise reviewing the resulting image rather than assuming the Dockerfile did what you intended.
 
+## For Dummies 🧸
+
+Docker packages an application and its files into an image. A container is a running instance created from that image—roughly like starting a computer from a prepared template.
+- The Dockerfile is the recipe used to build the image.
+- The build context is the folder Docker can read while building.
+- .dockerignore is the exclusion list for that folder. It helps keep local secrets and development files out of the build.
+- A layer is a recorded filesystem/build step that contributes to the image.
+- USER 10001:10001 tells the container to run the application as a normal non-root user rather than the all-powerful root account.
+- EXPOSE 8080 documents the port the app listens on inside the container; -p actually publishes a port on the host.
+- A tag such as python:3.12-slim is a convenient label, but it can point to a different image later. A digest identifies specific image content.
+
+Give the application only the privileges it needs, include as little as possible, and inspect the running container to confirm the settings took effect. Non-root is one protective layer, not a guarantee the container is secure.
+
 ## Timed plan
 
 | Time | Activity |
