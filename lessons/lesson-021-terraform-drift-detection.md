@@ -9,6 +9,15 @@
 
 Use refresh-only planning to inspect out-of-band changes, distinguish remote drift from configuration changes, and choose whether to reconcile state or restore the declared configuration. No cloud provider or real infrastructure is required.
 
+## For Dummies 🧸
+
+Imagine Terraform is managing a server room using three sources of information:
+- Configuration is the instruction sheet: what you want the infrastructure to look like.
+- State is Terraform's notebook: what Terraform last recorded about the resources it manages.
+- Real infrastructure is what actually exists right now.
+
+Drift happens when someone changes real infrastructure outside Terraform, so it no longer matches the instruction sheet or Terraform's recorded view. A normal plan checks what exists and proposes how to bring it towards configuration. A refresh-only plan asks, “Should I update my notebook to reflect what is already there?” It does not repair the real resource. Investigate who changed it and why before accepting the difference.
+
 ## Timed plan
 
 | Time | Activity |
