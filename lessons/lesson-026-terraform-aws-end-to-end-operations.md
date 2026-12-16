@@ -22,6 +22,20 @@ Connect Terraform configuration, modules, state, planning, change approval, drif
 - Detect drift and choose whether to reconcile state or restore desired configuration.
 - Define CI checks, approval gates, post-deployment validation and recovery.
 
+## For Dummies 🧸
+
+Terraform describes infrastructure in text files and compares that description with what exists.
+- Infrastructure as Code means infrastructure is described and reviewed like software.
+- A module is a reusable building block, similar to a function in a program.
+- An environment is a separate place to run the same design, such as Dev, Test or Prod, with different settings and permissions.
+- State is Terraform's record of which real resources belong to the configuration.
+- Remote state stores that record somewhere shared rather than only on one engineer's laptop.
+- State locking is a “one person editing at a time” mechanism that prevents two pipelines corrupting the same state.
+- A plan is the proposed change list; apply carries out the reviewed changes.
+- Drift means infrastructure changed outside the normal Terraform workflow.
+
+A safe delivery is: change code → validate → create a plan → review → approve → apply that exact plan → check the service. A successful apply does not prove the application works; post-deployment health checks remain essential.
+
 ## Timed plan
 
 | Time | Activity |
