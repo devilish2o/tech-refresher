@@ -18,6 +18,20 @@ Turn a simple compute task into a properly resource-bounded Slurm batch job, the
 - Read pending reasons and completed-job exit codes before changing a request.
 - Keep output reproducible and logs tied to the job ID.
 
+## For Dummies 🧸
+
+Slurm is a traffic controller for computing work on a cluster. Instead of every user starting jobs whenever they like, Slurm decides when and where each job can run.
+- A partition is a queue or pool of machines with particular rules.
+- A job is the work you want the cluster to perform.
+- An allocation is the CPU, memory, time and possibly GPU capacity reserved for the job.
+- A job step is a command or group of tasks running inside the allocation.
+- sbatch submits a batch script; it does not mean the work has already started.
+- squeue shows jobs waiting or running; sinfo shows cluster/partition availability; sacct shows recorded outcomes and usage.
+- PENDING means waiting, often because of resources, priority or policy. It is not automatically an error.
+- TIMEOUT means the job exceeded its requested wall-clock limit.
+
+Think of booking a room for a meeting: Slurm allocates the room and time slot, while your script is the agenda. A booking confirmation is not proof the meeting completed—check the final state and logs.
+
 ## 30-minute plan
 
 | Time | Task |
