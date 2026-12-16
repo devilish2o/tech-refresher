@@ -22,6 +22,21 @@ Design a small, restart-safe JS7 workflow for a daily inbound-file process. By t
 
 Do not conflate JS7's Controller/Agent model with a single-host cron daemon. Also, JS7 terminology differs from Control-M: map concepts by behaviour, not by assuming identical object names or state semantics.
 
+## For Dummies 🧸
+
+JS7 schedules and coordinates jobs. Imagine a daily process that receives a partner file, checks it, processes it and publishes the result.
+- JOC Cockpit is the operator's control room: view schedules, monitor runs and investigate history.
+- The Controller coordinates work and sends it to execution machines.
+- An Agent is the machine-side worker that runs the actual job.
+- A Workflow is the recipe showing which jobs depend on other jobs.
+- A Job is one task in that recipe, such as validating a file.
+- An Order is one actual run travelling through the workflow. Workflow = recipe; Order = today's execution.
+- A Calendar defines eligible dates; a Schedule defines when and how an order is started.
+- A Resource Lock prevents two runs using a shared resource at the same time.
+- A Notice Board lets one workflow signal that a condition has been met for another.
+
+Idempotency means that if a job runs again, it does not accidentally publish or transfer the same result twice. Before restarting a failed order, check whether its external action may already have succeeded.
+
 ## 30-minute plan
 
 | Time | Activity |
