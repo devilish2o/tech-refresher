@@ -19,6 +19,18 @@ Use Logs Insights QL to find application errors, rank slow requests, aggregate f
 - Narrow log groups and time windows; understand scanned-data costs.
 - Correlate application logs with metrics, deployment events and audit trails.
 
+## For Dummies 🧸
+
+Think of application logs as the event diary of a service. Each entry tells you what happened, when it happened and often which request was involved. CloudWatch Logs Insights is a search/reporting tool for those diaries:
+- fields chooses which details to display.
+- filter keeps only entries matching a condition, such as errors.
+- sort orders entries, for example newest first.
+- limit restricts how many entries you see.
+- stats groups entries and calculates totals or averages.
+- bin(1m) groups events into one-minute time buckets.
+
+A request ID is like a tracking number that helps follow one request across services. Logs show evidence, not necessarily root cause. A 504 tells you a request timed out; it does not prove which service caused the delay. Compare logs with metrics, deployment history and downstream evidence. Narrow the time range and log groups to avoid scanning unnecessary data.
+
 ## Timed plan
 
 | Time | Activity |
