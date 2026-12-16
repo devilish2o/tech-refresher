@@ -19,6 +19,20 @@ Harden a build-and-test pipeline, retain diagnostic evidence after failure, and 
 - Failure handling and promotion gates
 - Build artifacts vs. environment-specific deployment configuration
 
+## For Dummies 🧸
+
+A Jenkins pipeline is an automated recipe for building, testing and delivering software.
+- A Jenkinsfile is that recipe written as code and stored with the project.
+- A stage is a major phase, such as Build, Test or Deploy.
+- An agent is the machine that performs the work.
+- Declarative Pipeline uses a structured pipeline block with defined sections. Scripted Pipeline gives more direct Groovy control and a more flexible programming style.
+- A timeout is a maximum duration. A retry repeats a block, so only use it for operations safe to repeat.
+- An artifact is build output, such as a WAR, JAR or container image.
+- Promotion means taking the same tested artifact to the next environment, not rebuilding a different artifact for each environment.
+- Rollback means returning the deployed application to a known-good version. Deleting a Jenkins workspace is not rollback.
+
+The safe sequence is build once → test → keep the artifact → approve promotion → deploy → validate. If tests fail, deployment must not run.
+
 ## 30-minute plan
 
 | Time | Activity |
