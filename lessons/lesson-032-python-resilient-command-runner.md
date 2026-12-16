@@ -8,6 +8,19 @@
 
 Build a reusable command runner that captures stdout/stderr, preserves the child process exit code, handles launch failures and timeouts, and avoids shell-string injection risks.
 
+## For Dummies 🧸
+
+This Python script acts like a careful supervisor that asks another program to do a job.
+- Subprocess means a separate operating-system program started by Python.
+- stdout is ordinary output; stderr is diagnostic/error output.
+- The return code is the result when it finishes. Conventionally, 0 means success; other numbers indicate different outcomes.
+- A timeout is the maximum time Python will wait.
+- Launch failure means the operating system could not start the program at all. That differs from a program that starts and exits with code 7.
+- shell=False means Python starts the executable directly instead of asking a command shell to interpret a command string.
+- Idempotent means safe to repeat without creating an unwanted duplicate effect.
+
+The return code tells you that something went wrong; stdout/stderr often tell you what and why. A timeout does not prove the command did nothing—it may have changed something before Python stopped waiting.
+
 ## Timed plan
 
 | Time | Activity |
