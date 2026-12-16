@@ -16,6 +16,19 @@ You will practise:
 - comparing a matching request with a mismatched tag;
 - distinguishing a simulator result from proof of live authorization.
 
+## For Dummies 🧸
+
+An AWS IAM policy is like an access rule for a building: it says which actions are allowed and sometimes under what conditions.
+- Action = what someone wants to do, such as start an EC2 instance.
+- Resource = the exact thing they want to act on.
+- Condition = extra requirements, such as “only in this Region” and “only if the Environment tag is dev.”
+- Context key = the value AWS checks when evaluating a condition.
+- Allow = a matching rule grants the action, unless another applicable control blocks it.
+- Implicit deny = no Allow rule matched.
+- Explicit deny = a Deny rule matched; it overrides an Allow.
+
+The policy simulator is a practice room: supply a policy and pretend request details, and it tells you how that policy evaluates. It does not start a real server or prove every control in a live AWS account would permit the action.
+
 ## 30-minute plan
 
 | Time | Activity |
