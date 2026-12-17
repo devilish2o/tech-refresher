@@ -95,6 +95,8 @@ Lesson delivered; learner has not yet reported execution. Planned work is read-o
 | 031 | AWS IAM condition-based policy simulation | Delivered and published (2026-12-13); completion pending |
 | 032 | Python resilient external-command runner | Delivered in chat; GitHub files published (2026-12-15); completion pending |
 | 033 | Terraform plan review and local drift/change detection | Delivered in chat; GitHub files published (2026-12-15); completion pending |
+| 034 | Docker runtime hardening | Delivered and published (2026-12-16); completion pending |
+| 035 | Kubernetes startup, liveness and readiness probes | Delivered and published (2026-12-17); completion pending |
 
 ## Lessons 023–024 — restored to the repository
 
