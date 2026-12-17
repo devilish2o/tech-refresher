@@ -151,3 +151,9 @@ These lessons were previously delivered in chat under conflicting numbers. They 
 - Lesson 033 Terraform plan review: Terraform 1.4+ built-in `terraform_data`, local-only apply/state inspection, in-place release change and `-detailed-exitcode` values. Published as `lessons/lesson-033-terraform-plan-drift.md`; delivered, learner completion pending.
 - Both lesson files and the curriculum/progress references were committed. No learner exercise is marked complete without reported results.
 \n## Lesson 034 — Docker runtime hardening (2026-12-16)\n\n- Delivered and published `lessons/lesson-034-docker-runtime-hardening.md`; completion pending learner results.\n- Local-only Python 3.12-slim image; non-root UID/GID 10001; `.dockerignore`; loopback-only port publishing; inspect runtime identity; cleanup.\n
+
+## Lesson 035 — Kubernetes health probes (2026-12-17)
+
+- Published `lessons/lesson-035-kubernetes-health-probes.md` and added the README curriculum link.
+- Disposable namespace, nginx Deployment and Service; intentionally failing `/readyz` readiness probe; inspect Pod events and EndpointSlice readiness; repair probe, verify rollout and clean up.
+- Learner completion pending. No cluster actions are claimed as performed.
