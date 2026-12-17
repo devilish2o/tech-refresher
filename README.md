@@ -52,6 +52,9 @@ Core rotation: Jenkins and CI/CD; Java WAR builds with Maven/Ant; Python automat
 - [Lesson 032 — Python: build a resilient external-command runner](lessons/lesson-032-python-resilient-command-runner.md) — capture stdout/stderr and exit codes; handle timeouts and launch failures safely.
 - [Lesson 033 — Terraform: review plans and detect infrastructure drift](lessons/lesson-033-terraform-plan-drift.md) — use a local terraform_data resource to inspect plan changes and detailed exit codes without cloud infrastructure.
 
+- [Lesson 034 — Docker: harden a small runtime image](lessons/lesson-034-docker-runtime-hardening.md) — build and inspect a local non-root container image with a minimal build context.
+- [Lesson 035 — Kubernetes: diagnose startup, liveness and readiness probes](lessons/lesson-035-kubernetes-health-probes.md) — reproduce a Running-but-not-Ready Pod, inspect EndpointSlice readiness, repair the probe and clean up.
+
 **Observability added to the rotation:** Grafana (dashboards, Prometheus/PromQL, alerting and SLI/SLO views), OpenTelemetry (instrumentation, traces/metrics/logs, OTLP, Collector pipelines, context propagation and sampling), plus integrated service-instrumentation-to-dashboard troubleshooting labs.
 
 ## Repository map
