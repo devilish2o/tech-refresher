@@ -159,3 +159,10 @@ These lessons were previously delivered in chat under conflicting numbers. They 
 - Published `lessons/lesson-035-kubernetes-health-probes.md` and added the README curriculum link.
 - Disposable namespace, nginx Deployment and Service; intentionally failing `/readyz` readiness probe; inspect Pod events and EndpointSlice readiness; repair probe, verify rollout and clean up.
 - Learner completion pending. No cluster actions are claimed as performed.
+
+
+## Lesson 036 — Windows service incident triage (2026-12-18)
+
+- Delivered and published `lessons/lesson-036-windows-service-incident-triage.md`; learner completion pending.
+- Read-only PowerShell workflow: inspect a service through Get-Service/CIM, query a bounded System log window with Get-WinEvent, correlate SCM events, inspect dependencies and produce a redaction-aware JSON evidence report.
+- No service start/stop/reconfiguration or production changes. Exercise is local inspection only.
