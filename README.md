@@ -54,6 +54,7 @@ Core rotation: Jenkins and CI/CD; Java WAR builds with Maven/Ant; Python automat
 
 - [Lesson 034 — Docker: harden a small runtime image](lessons/lesson-034-docker-runtime-hardening.md) — build and inspect a local non-root container image with a minimal build context.
 - [Lesson 035 — Kubernetes: diagnose startup, liveness and readiness probes](lessons/lesson-035-kubernetes-health-probes.md) — reproduce a Running-but-not-Ready Pod, inspect EndpointSlice readiness, repair the probe and clean up.
+- [Lesson 036 — Windows service incident triage](lessons/lesson-036-windows-service-incident-triage.md) — correlate service state/configuration with bounded Service Control Manager events and dependencies using read-only PowerShell.
 
 **Observability added to the rotation:** Grafana (dashboards, Prometheus/PromQL, alerting and SLI/SLO views), OpenTelemetry (instrumentation, traces/metrics/logs, OTLP, Collector pipelines, context propagation and sampling), plus integrated service-instrumentation-to-dashboard troubleshooting labs.
 
