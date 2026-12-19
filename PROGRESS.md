@@ -166,3 +166,9 @@ These lessons were previously delivered in chat under conflicting numbers. They 
 - Delivered and published `lessons/lesson-036-windows-service-incident-triage.md`; learner completion pending.
 - Read-only PowerShell workflow: inspect a service through Get-Service/CIM, query a bounded System log window with Get-WinEvent, correlate SCM events, inspect dependencies and produce a redaction-aware JSON evidence report.
 - No service start/stop/reconfiguration or production changes. Exercise is local inspection only.
+
+
+## Lesson 037 — Linux systemd service sandboxing
+
+- Delivered and published (2026-12-19); learner completion pending.
+- Exercise: create a disposable systemd unit, apply service-level sandboxing directives, validate with `systemd-analyze verify`, inject and repair a misspelled directive, optionally review offline security analysis on systemd 250+, then delete the temporary lab. No live unit is installed, reloaded or started.
