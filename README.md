@@ -56,6 +56,7 @@ Core rotation: Jenkins and CI/CD; Java WAR builds with Maven/Ant; Python automat
 - [Lesson 035 — Kubernetes: diagnose startup, liveness and readiness probes](lessons/lesson-035-kubernetes-health-probes.md) — reproduce a Running-but-not-Ready Pod, inspect EndpointSlice readiness, repair the probe and clean up.
 - [Lesson 036 — Windows service incident triage](lessons/lesson-036-windows-service-incident-triage.md) — correlate service state/configuration with bounded Service Control Manager events and dependencies using read-only PowerShell.
 - [Lesson 037 — Linux systemd service sandboxing](lessons/lesson-037-linux-systemd-sandboxing.md) — harden a disposable unit with least-privilege execution controls and validate it offline using systemd-analyze.
+- [Lesson 038 — DNS incident triage: records, resolver path and cache](lessons/lesson-038-dns-incident-triage.md) — compare record types and recursive resolvers, inspect local cache evidence, and distinguish DNS failures from TCP/TLS/application faults using PowerShell and Linux tools.
 
 **Observability added to the rotation:** Grafana (dashboards, Prometheus/PromQL, alerting and SLI/SLO views), OpenTelemetry (instrumentation, traces/metrics/logs, OTLP, Collector pipelines, context propagation and sampling), plus integrated service-instrumentation-to-dashboard troubleshooting labs.
 
