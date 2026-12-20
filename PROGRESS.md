@@ -172,3 +172,10 @@ These lessons were previously delivered in chat under conflicting numbers. They 
 
 - Delivered and published (2026-12-19); learner completion pending.
 - Exercise: create a disposable systemd unit, apply service-level sandboxing directives, validate with `systemd-analyze verify`, inject and repair a misspelled directive, optionally review offline security analysis on systemd 250+, then delete the temporary lab. No live unit is installed, reloaded or started.
+
+
+## Lesson 038 — DNS incident triage (2026-12-20)
+
+- Delivered and published `lessons/lesson-038-dns-incident-triage.md`; learner completion pending.
+- Cross-platform Windows PowerShell and Linux `dig` workflow: inspect resolver configuration, query common record types, compare configured and public recursive resolvers, inspect client cache evidence where supported, and classify DNS response codes.
+- Read-only public test-domain queries only; no cache flush, resolver reconfiguration, scanning or production changes.
