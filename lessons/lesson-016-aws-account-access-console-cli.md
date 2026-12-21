@@ -369,3 +369,112 @@ The following records the learner's observed results. Account numbers, organizat
 - [x] Learner reviewed the consolidated record and explicitly confirmed Lesson 016 completion on 2026-11-30.
 
 **Lesson 016 was marked complete following the learner's explicit confirmation on 2026-11-30. Root-account MFA and IAM Identity Center MFA enforcement remain unverified and should be checked when the account's supported security interface is available. This follow-up does not erase the completed work recorded above. Lesson 017 is the next separate lesson; Lesson 018 remains not started.**
+
+
+
+## Follow-up practical record — AWS CLI IAM-user and role profiles (2026-12-21)
+
+This follow-up extends the original Lesson 016 account-access exercise. It records the learner's actual Windows PowerShell results. It does not change the original 2026-11-30 completion record.
+
+### Identity model established
+
+- `ashvin-cli` is the existing IAM user used as the source identity. It is not the root user.
+- `ashvin-admin` is a **local AWS CLI profile**, not an IAM user and not an IAM role.
+- `AccountFullAccessRole` is the existing IAM role that the source identity can assume.
+- The `default` profile still contains a root `login_session` reference. It was left unchanged; routine commands should explicitly select the intended profile.
+
+### Browser-based CLI authentication
+
+AWS CLI v2 browser sign-in succeeded with:
+
+```powershell
+aws login --profile ashvin-cli --region us-east-2
+```
+
+The CLI updated the `ashvin-cli` profile to use login-based credentials. The first prompt reported that no Region was set; the Region was subsequently configured explicitly:
+
+```powershell
+aws configure set region us-east-2 --profile ashvin-cli
+aws configure set output json --profile ashvin-cli
+```
+
+The learner inspected the local config and confirmed:
+- `[default]` has a root login-session reference and Region `us-east-2`.
+- `[profile ashvin-cli]` has an IAM-user login-session reference, Region `us-east-2`, and JSON output.
+- `~/.aws/credentials` did not exist. The active profile uses the AWS CLI login credential provider; no long-term access key was created.
+- MFA settings were not changed during this exercise. Do not infer from this run alone whether an MFA challenge was presented.
+
+### Source identity validation
+
+```powershell
+aws sts get-caller-identity --profile ashvin-cli
+aws configure list --profile ashvin-cli
+```
+
+Observed result: STS returned an IAM user ARN ending in `user/ashvin-cli`; the account matched the existing learning account; the configured Region was `us-east-2`; credential type was reported as `login`.
+
+Do not store the actual account number, ARN, UserId, access-key suffixes or other account-specific identifiers in this public repository.
+
+### Role assumption validation
+
+A direct STS role-assumption test succeeded:
+
+```powershell
+aws sts assume-role `
+  --role-arn arn:aws:iam::<ACCOUNT_ID>:role/AccountFullAccessRole `
+  --role-session-name AshvinLearningSession `
+  --profile ashvin-cli `
+  --query 'AssumedRoleUser.Arn' `
+  --output text
+```
+
+The returned ARN identified an assumed-role session for `AccountFullAccessRole` with session name `AshvinLearningSession`. The command displayed only the role-session ARN, not the temporary secret credentials.
+
+### Local administrative profile
+
+The learner created a separate local profile with:
+
+```powershell
+aws configure set role_arn arn:aws:iam::<ACCOUNT_ID>:role/AccountFullAccessRole --profile ashvin-admin
+aws configure set source_profile ashvin-cli --profile ashvin-admin
+aws configure set role_session_name AshvinLearningSession --profile ashvin-admin
+aws configure set region us-east-2 --profile ashvin-admin
+aws configure set output json --profile ashvin-admin
+```
+
+The automatic role-assumption path was then validated:
+
+```powershell
+aws sts get-caller-identity --profile ashvin-admin
+aws sts get-caller-identity --profile ashvin-cli
+```
+
+Both succeeded. The first returned an STS assumed-role ARN for `AccountFullAccessRole`; the second continued to return the IAM user ARN for `ashvin-cli`. This confirms the source and role profiles remain distinct.
+
+### Permission boundary observed
+
+A read-only attempt to inspect attached IAM user policies returned `AccessDenied` for `iam:ListAttachedUserPolicies`, stating that no identity-based policy allowed the action. This is an observed authorization limitation; it is not evidence that the CLI authentication failed.
+
+### Safety and operational notes
+
+- No IAM user, IAM role or AWS resource was created or modified during this follow-up. The IAM user and role already existed; only local CLI profile configuration was added/updated.
+- No long-term access keys or credentials file were created.
+- Keep using explicit profiles. Use `ashvin-cli` for the source identity and `ashvin-admin` when administrative role access is required.
+- Do not use the root-backed `default` profile for routine work.
+- Do not paste raw credentials, tokens, MFA codes, account IDs or ARNs into chat or public Git.
+- The successful role assumption proves the trust/assumption path works. It does not by itself prove every administrative API action is allowed; Organizations SCPs and other policy layers can still restrict actions.
+- The local `ashvin-admin` profile is a convenience configuration. It does not grant permissions independently; AWS evaluates the assumed role and all applicable policy layers.
+
+### Follow-up status
+
+- [x] Browser-based `aws login` for `ashvin-cli` succeeded.
+- [x] Source identity verified with STS.
+- [x] Region and login-based credential provider verified.
+- [x] Direct `sts assume-role` test succeeded.
+- [x] Local `ashvin-admin` role profile configured.
+- [x] Automatic role assumption and both identities verified.
+- [x] `iam:ListAttachedUserPolicies` denial captured for later IAM analysis.
+- [ ] Review the role trust policy and effective permissions using an authorised read-only method.
+- [ ] Decide whether the root-backed `default` profile should be removed or retained; do not change it without a deliberate review.
+
+This follow-up is a verified practical milestone, not a claim that all Lesson 017 IAM administration exercises are complete.
