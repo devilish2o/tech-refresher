@@ -13,8 +13,8 @@ Update this file after each session. Keep entries brief and record concrete evid
 - Lesson 013: delivered (2026-11-24); completion checkpoint pending.
 - Lesson 014: delivered (2026-11-25); completion checkpoint pending. AWS supplementary lesson: IAM policy evaluation; supports AWS course Lesson 017.
 - Lesson 015: delivered (2026-11-26); completion checkpoint pending. AWS supplementary lesson: CloudTrail triage; supports AWS course Lesson 025.
-- AWS infrastructure course: Lessons 016–018 and 022 completed by learner confirmation (Lessons 017–022 confirmed completed on 2026-12-21). Root-account MFA and IAM Identity Center MFA enforcement remain unverified follow-up security checks. Lesson 023 is the next AWS lesson; it is delivered and ready to work through.
-- Lessons 019–021 have been restored as numbered curriculum lessons (AWS IAM Identity Center SSO, Python subprocess automation and Terraform drift detection). All three are delivered; learner completion remains pending.
+- AWS infrastructure course: Lessons 016–023 completed by learner confirmation (Lessons 017–022 confirmed 2026-12-21; Lesson 023 confirmed 2026-12-21). Root-account MFA and IAM Identity Center MFA enforcement remain unverified follow-up security checks. Lesson 024 is next.
+- Lessons 019–021 have been restored as numbered curriculum lessons (AWS IAM Identity Center SSO, Python subprocess automation and Terraform drift detection). All three are completed by learner confirmation (2026-12-21).
 
 ## Completed session — Lesson 016
 
@@ -83,7 +83,7 @@ The learner confirms Lessons 017, 018, 019, 020, 021 and 022 are completed. Upda
 | 020 | Python automation: reliable subprocess execution | Completed (learner-confirmed, 2026-12-21) |
 | 021 | Terraform: detect and reconcile infrastructure drift | Completed (learner-confirmed, 2026-12-21) |
 | 022 | AWS EC2: inventory, health checks and lifecycle decisions | Completed (learner-confirmed, 2026-12-21) |
-| 023 | AWS storage: S3, EBS and EFS | Delivered (2026-12-09); completion pending |
+| 023 | AWS storage: S3, EBS and EFS | Completed (learner-confirmed, 2026-12-21); read-only inventory found no S3 buckets, EBS volumes/snapshots or EFS file systems in us-east-2; knowledge check 5/5 |
 | 024 | AWS application delivery: Route 53, load balancing and scaling | Delivered (2026-12-06; GitHub file verified 2026-12-09); completion pending |
 | 025 | AWS CloudWatch Logs Insights: incident investigation | Delivered (2026-12-09); GitHub lesson and README link published; completion pending |
 | 026 | Terraform: end-to-end AWS infrastructure operations | Delivered (2026-12-09); completion pending |
@@ -107,17 +107,17 @@ The learner confirms Lessons 017, 018, 019, 020, 021 and 022 are completed. Upda
 
 ## Lessons 019–021 — recovered and numbered
 
-These lessons were previously delivered in chat under conflicting numbers. They now occupy the next three curriculum numbers; they have not been marked complete.
+These lessons were previously delivered in chat under conflicting numbers. They now occupy the next three curriculum numbers and are completed by learner confirmation.
 
 | Lesson | Topic | Status |
 |---:|---|---|
-| [019](lessons/lesson-019-aws-iam-identity-center-sso.md) | AWS IAM Identity Center — configure CLI SSO | Delivered; learner completion pending |
-| [020](lessons/lesson-020-python-subprocess-runner.md) | Python — reliable subprocess execution | Delivered; learner completion pending |
-| [021](lessons/lesson-021-terraform-drift-detection.md) | Terraform — detect and reconcile infrastructure drift | Delivered; learner completion pending |
+| [019](lessons/lesson-019-aws-iam-identity-center-sso.md) | AWS IAM Identity Center — configure CLI SSO | Completed (learner-confirmed, 2026-12-21) |
+| [020](lessons/lesson-020-python-subprocess-runner.md) | Python — reliable subprocess execution | Completed (learner-confirmed, 2026-12-21) |
+| [021](lessons/lesson-021-terraform-drift-detection.md) | Terraform — detect and reconcile infrastructure drift | Completed (learner-confirmed, 2026-12-21) |
 
 ## Topics to revisit
 
-- [ ] AWS infrastructure course Lessons 016–026 (Lessons 016–022 completed; Lessons 023–026 delivered, completion pending)
+- [ ] AWS infrastructure course Lessons 016–026 (Lessons 016–023 completed; Lessons 024–026 delivered, completion pending)
 - [ ] Jenkins pipelines and shared libraries
 - [ ] Java WAR build and environment promotion
 - [ ] Python automation and API resilience
@@ -190,6 +190,13 @@ These lessons were previously delivered in chat under conflicting numbers. They 
 - Disposable test job only; no deployment, credentials or external target. Learner execution and completion remain pending.
 
 
+
+## Lesson 023 — AWS storage: S3, EBS and EFS (2026-12-21)
+
+- Learner confirmed completion after read-only inspection in `us-east-2`: no S3 buckets, no EBS volumes, no EBS snapshots owned by the account, and no EFS file systems. No resources were created or modified.
+- EFS mount-target inventory was not applicable because no file systems existed; the API requires a file-system or mount-target identifier.
+- Learner submitted all five storage knowledge-check answers correctly (5/5).
+- Lesson 024 is next in the AWS infrastructure sequence.
 
 ## AWS CLI identity workflow — 2026-12-21
 
