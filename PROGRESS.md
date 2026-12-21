@@ -190,3 +190,21 @@ These lessons were previously delivered in chat under conflicting numbers. They 
 - Published `lessons/lesson-039-jenkins-scripted-pipeline-failure-handling.md` and added the numbered curriculum link to README.
 - Focus: Scripted Pipeline `node`/workspace semantics, cross-platform `sh`/`bat`, controlled failure, `try/catch/finally`, rethrowing exceptions, bounded `retry` and `timeout`.
 - Disposable test job only; no deployment, credentials or external target. Learner execution and completion remain pending.
+
+
+
+## AWS CLI identity workflow — 2026-12-21
+
+**Practical milestone verified; Lesson 017 remains in progress.**
+
+- Re-authenticated the existing IAM user `ashvin-cli` using AWS CLI v2 browser-based `aws login`.
+- Verified source identity with `aws sts get-caller-identity --profile ashvin-cli`; the returned ARN identified the IAM user.
+- Confirmed login-based credential provider, configured Region `us-east-2`, and JSON output. No credentials file or long-term access key was created.
+- Successfully tested direct STS assumption of the existing `AccountFullAccessRole`.
+- Created the local `ashvin-admin` CLI role profile using `source_profile = ashvin-cli`; automatic role assumption succeeded.
+- Verified both profiles separately: `ashvin-cli` returns the IAM user identity; `ashvin-admin` returns the assumed-role identity.
+- A read-only `iam:ListAttachedUserPolicies` call was denied by identity-based authorization. This is a permissions finding, not a login failure.
+- The root-backed `default` profile was left untouched. No AWS IAM identities, roles, policies or billable resources were created or modified in this session.
+- Public documentation omits account IDs, ARNs, UserIds, credential suffixes, tokens and MFA codes.
+
+**Next:** continue Lesson 017 by reviewing the role trust relationship and effective permissions through authorised read-only checks. Do not mark Lesson 017 complete until its policy-validation/simulation checkpoint is actually completed and reported by the learner.
