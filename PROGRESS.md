@@ -13,7 +13,7 @@ Update this file after each session. Keep entries brief and record concrete evid
 - Lesson 013: delivered (2026-11-24); completion checkpoint pending.
 - Lesson 014: delivered (2026-11-25); completion checkpoint pending. AWS supplementary lesson: IAM policy evaluation; supports AWS course Lesson 017.
 - Lesson 015: delivered (2026-11-26); completion checkpoint pending. AWS supplementary lesson: CloudTrail triage; supports AWS course Lesson 025.
-- AWS infrastructure course: Lessons 016–023 completed by learner confirmation (Lessons 017–022 confirmed 2026-12-21; Lesson 023 confirmed 2026-12-21). Root-account MFA and IAM Identity Center MFA enforcement remain unverified follow-up security checks. Lesson 024 is next.
+- AWS infrastructure course: Lessons 016–024 completed by learner confirmation (Lessons 017–022 confirmed 2026-12-21; Lessons 023–024 confirmed 2026-12-21). Root-account MFA and IAM Identity Center MFA enforcement remain unverified follow-up security checks. Lesson 025 is next, but its lab format will be redesigned to use meaningful synthetic incident data rather than empty cloud inventories.
 - Lessons 019–021 have been restored as numbered curriculum lessons (AWS IAM Identity Center SSO, Python subprocess automation and Terraform drift detection). All three are completed by learner confirmation (2026-12-21).
 
 ## Completed session — Lesson 016
@@ -84,7 +84,7 @@ The learner confirms Lessons 017, 018, 019, 020, 021 and 022 are completed. Upda
 | 021 | Terraform: detect and reconcile infrastructure drift | Completed (learner-confirmed, 2026-12-21) |
 | 022 | AWS EC2: inventory, health checks and lifecycle decisions | Completed (learner-confirmed, 2026-12-21) |
 | 023 | AWS storage: S3, EBS and EFS | Completed (learner-confirmed, 2026-12-21); read-only inventory found no S3 buckets, EBS volumes/snapshots or EFS file systems in us-east-2; knowledge check 5/5 |
-| 024 | AWS application delivery: Route 53, load balancing and scaling | Delivered (2026-12-06; GitHub file verified 2026-12-09); completion pending |
+| 024 | AWS application delivery: Route 53, load balancing and scaling | Completed (learner-confirmed, 2026-12-21); live inventory returned no load balancers, target groups or Auto Scaling Groups; practical work was limited by absence of resources |
 | 025 | AWS CloudWatch Logs Insights: incident investigation | Delivered (2026-12-09); GitHub lesson and README link published; completion pending |
 | 026 | Terraform: end-to-end AWS infrastructure operations | Delivered (2026-12-09); completion pending |
 | 027 | Warewulf v4: node registry, profiles and image provisioning | Delivered (2026-12-09); completion pending; file needs verification/restoration |\n| 028 | Slurm: submit, monitor and troubleshoot a batch workload | Delivered (2026-12-10); completion pending |
@@ -117,7 +117,7 @@ These lessons were previously delivered in chat under conflicting numbers. They 
 
 ## Topics to revisit
 
-- [ ] AWS infrastructure course Lessons 016–026 (Lessons 016–023 completed; Lessons 024–026 delivered, completion pending)
+- [ ] AWS infrastructure course Lessons 016–026 (Lessons 016–024 completed; Lessons 025–026 delivered, completion pending; redesign labs to avoid empty inventories)
 - [ ] Jenkins pipelines and shared libraries
 - [ ] Java WAR build and environment promotion
 - [ ] Python automation and API resilience
@@ -135,7 +135,7 @@ These lessons were previously delivered in chat under conflicting numbers. They 
 
 ## Scheduling guidance
 
-- Lessons 016–022 are completed. Lesson 023 is next in the AWS infrastructure course. Keep root MFA and IAM Identity Center MFA enforcement as explicit security follow-up checks. Do not restart at account registration: the user already has an AWS account. Every AWS CLI lesson must identify the learning account, the source login profile (`ashvin-cli`), the working assumed-role profile (`ashvin-admin`), and the Region (`us-east-2`) before commands.
+- Lessons 016–024 are completed. Lesson 025 is next in the AWS infrastructure course. Keep root MFA and IAM Identity Center MFA enforcement as explicit security follow-up checks. Do not restart at account registration: the user already has an AWS account. Every AWS CLI lesson must identify the learning account, the source login profile (`ashvin-cli`), the working assumed-role profile (`ashvin-admin`), and the Region (`us-east-2`) before commands.
 - Keep the curriculum numbering continuous. Lessons 019–021 are numbered practice lessons; AWS capstone Lesson 026 is delivered, Lesson 027 is Warewulf, Lesson 028 is Slurm, Lesson 029 is Jenkins resilience, and Lesson 030 is JS7 workflow design.
 - Give AWS increased weight across the rotation, pairing lessons with Terraform, IAM/security, networking, observability and CI/CD where useful. Warewulf and Slurm are now queued as HPC topics in the broader rotation.
 - Every AWS command-based lesson must include aligned PowerShell and Linux Bash commands, prerequisites, expected output and platform-specific differences.
@@ -190,6 +190,12 @@ These lessons were previously delivered in chat under conflicting numbers. They 
 - Disposable test job only; no deployment, credentials or external target. Learner execution and completion remain pending.
 
 
+
+## Lesson 024 — AWS application delivery (2026-12-21)
+
+- Learner reports Lesson 024 completed; live inventory checks returned no load balancers, target groups or Auto Scaling Groups in `us-east-2`.
+- This confirms the account has no existing application-delivery resources to inspect; it does not provide hands-on operational experience with listeners, target health, scaling events or Route 53 routing.
+- Curriculum adjustment: from Lesson 025 onward, do not use empty account inventory as the main practical exercise. Use realistic synthetic incident datasets and executable local simulations by default. Any live AWS provisioning must be optional, costed, time-bounded and explicitly approved in advance.
 
 ## Lesson 023 — AWS storage: S3, EBS and EFS (2026-12-21)
 
