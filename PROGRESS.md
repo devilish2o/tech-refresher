@@ -13,7 +13,7 @@ Update this file after each session. Keep entries brief and record concrete evid
 - Lesson 013: delivered (2026-11-24); completion checkpoint pending.
 - Lesson 014: delivered (2026-11-25); completion checkpoint pending. AWS supplementary lesson: IAM policy evaluation; supports AWS course Lesson 017.
 - Lesson 015: delivered (2026-11-26); completion checkpoint pending. AWS supplementary lesson: CloudTrail triage; supports AWS course Lesson 025.
-- AWS infrastructure course: Lesson 016 completed by learner confirmation on 2026-11-30. Root-account MFA and IAM Identity Center MFA enforcement remain unverified follow-up security checks. Lesson 017 remains in progress; Lesson 018 was delivered 2026-11-29 and its completion checkpoint is pending. Lesson 022 was delivered 2026-12-04; learner completion pending.
+- AWS infrastructure course: Lessons 016–018 and 022 completed by learner confirmation (Lessons 017–022 confirmed completed on 2026-12-21). Root-account MFA and IAM Identity Center MFA enforcement remain unverified follow-up security checks. Lesson 023 is the next AWS lesson; it is delivered and ready to work through.
 - Lessons 019–021 have been restored as numbered curriculum lessons (AWS IAM Identity Center SSO, Python subprocess automation and Terraform drift detection). All three are delivered; learner completion remains pending.
 
 ## Completed session — Lesson 016
@@ -31,11 +31,9 @@ Evidence collected:
 - Do not record account IDs, ARNs, session IDs, organization identifiers, SCP identifiers or personal email addresses in this public repository.
 - Learner explicitly confirmed Lesson 016 completion on 2026-11-30.
 
-## Current active session — Lesson 017
+## AWS course completion update — Lessons 017–022 (2026-12-21)
 
-**AWS IAM administration: identities, role trust and permission simulation — in progress (2026-11-30).**
-
-Lesson delivered; learner has not yet reported execution. Planned work is read-only inspection, local JSON policy validation and IAM policy simulation only. No identity, role, policy or AWS resource changes.
+The learner confirms Lessons 017, 018, 019, 020, 021 and 022 are completed. Update their curriculum statuses accordingly. Lesson 023 is the next AWS course lesson. Do not infer completion of other delivered lessons.
 
 ## Completed sessions
 
@@ -79,12 +77,12 @@ Lesson delivered; learner has not yet reported execution. Planned work is read-o
 | 014 | AWS IAM policy evaluation and least-privilege S3 access | Delivered (2026-11-25); completion pending; supplementary to AWS course Lesson 017 |
 | 015 | AWS CloudTrail S3 data-event triage and AccessDenied diagnosis | Delivered (2026-11-26); completion pending; supplementary to AWS course Lesson 025 |
 | 016 | AWS account access, console, CLI and cost guardrails | Completed by learner confirmation (2026-11-30); CLI/STS, IAM and Organizations read-only discovery, Cost Explorer, USD 5 budget and four alert rules verified; root MFA and Identity Center MFA remain security follow-up items |
-| 017 | AWS IAM administration: identities, role trust and permission simulation | In progress (delivered 2026-11-28; started 2026-11-30); completion pending |
-| 018 | AWS VPC networking: trace a packet through the VPC | Delivered (2026-11-29); completion pending |
-| 019 | AWS IAM Identity Center: configure CLI SSO | Delivered; learner completion pending |
-| 020 | Python automation: reliable subprocess execution | Delivered; learner completion pending |
-| 021 | Terraform: detect and reconcile infrastructure drift | Delivered; learner completion pending |
-| 022 | AWS EC2: inventory, health checks and lifecycle decisions | Delivered (2026-12-04); completion pending |
+| 017 | AWS IAM administration: identities, role trust and permission simulation | Completed (learner-confirmed, 2026-12-21) |
+| 018 | AWS VPC networking: trace a packet through the VPC | Completed (learner-confirmed, 2026-12-21) |
+| 019 | AWS IAM Identity Center: configure CLI SSO | Completed (learner-confirmed, 2026-12-21) |
+| 020 | Python automation: reliable subprocess execution | Completed (learner-confirmed, 2026-12-21) |
+| 021 | Terraform: detect and reconcile infrastructure drift | Completed (learner-confirmed, 2026-12-21) |
+| 022 | AWS EC2: inventory, health checks and lifecycle decisions | Completed (learner-confirmed, 2026-12-21) |
 | 023 | AWS storage: S3, EBS and EFS | Delivered (2026-12-09); completion pending |
 | 024 | AWS application delivery: Route 53, load balancing and scaling | Delivered (2026-12-06; GitHub file verified 2026-12-09); completion pending |
 | 025 | AWS CloudWatch Logs Insights: incident investigation | Delivered (2026-12-09); GitHub lesson and README link published; completion pending |
@@ -119,7 +117,7 @@ These lessons were previously delivered in chat under conflicting numbers. They 
 
 ## Topics to revisit
 
-- [ ] AWS infrastructure course Lessons 016–018 and 022–026 (Lesson 016 completed; Lesson 017 in progress; Lessons 018 and 022–026 delivered, completion pending)
+- [ ] AWS infrastructure course Lessons 016–026 (Lessons 016–022 completed; Lessons 023–026 delivered, completion pending)
 - [ ] Jenkins pipelines and shared libraries
 - [ ] Java WAR build and environment promotion
 - [ ] Python automation and API resilience
@@ -137,7 +135,7 @@ These lessons were previously delivered in chat under conflicting numbers. They 
 
 ## Scheduling guidance
 
-- Lesson 016 was confirmed complete by the learner on 2026-11-30. Lesson 017 is in progress; Lesson 018 follows only after Lesson 017 completion. Keep root MFA and IAM Identity Center MFA enforcement as explicit security follow-up checks. Do not skip ahead or treat delivered documentation as learner completion. Do not restart at account registration: the user already has an AWS account.
+- Lessons 016–022 are completed. Lesson 023 is next in the AWS infrastructure course. Keep root MFA and IAM Identity Center MFA enforcement as explicit security follow-up checks. Do not restart at account registration: the user already has an AWS account. Every AWS CLI lesson must identify the learning account, the source login profile (`ashvin-cli`), the working assumed-role profile (`ashvin-admin`), and the Region (`us-east-2`) before commands.
 - Keep the curriculum numbering continuous. Lessons 019–021 are numbered practice lessons; AWS capstone Lesson 026 is delivered, Lesson 027 is Warewulf, Lesson 028 is Slurm, Lesson 029 is Jenkins resilience, and Lesson 030 is JS7 workflow design.
 - Give AWS increased weight across the rotation, pairing lessons with Terraform, IAM/security, networking, observability and CI/CD where useful. Warewulf and Slurm are now queued as HPC topics in the broader rotation.
 - Every AWS command-based lesson must include aligned PowerShell and Linux Bash commands, prerequisites, expected output and platform-specific differences.
@@ -195,7 +193,7 @@ These lessons were previously delivered in chat under conflicting numbers. They 
 
 ## AWS CLI identity workflow — 2026-12-21
 
-**Practical milestone verified; Lesson 017 remains in progress.**
+**Practical milestone verified; Lessons 017–022 are now learner-confirmed complete (2026-12-21).**
 
 - Re-authenticated the existing IAM user `ashvin-cli` using AWS CLI v2 browser-based `aws login`.
 - Verified source identity with `aws sts get-caller-identity --profile ashvin-cli`; the returned ARN identified the IAM user.
@@ -207,4 +205,4 @@ These lessons were previously delivered in chat under conflicting numbers. They 
 - The root-backed `default` profile was left untouched. No AWS IAM identities, roles, policies or billable resources were created or modified in this session.
 - Public documentation omits account IDs, ARNs, UserIds, credential suffixes, tokens and MFA codes.
 
-**Next:** continue Lesson 017 by reviewing the role trust relationship and effective permissions through authorised read-only checks. Do not mark Lesson 017 complete until its policy-validation/simulation checkpoint is actually completed and reported by the learner.
+**Historical note:** the profile workflow above was established during the AWS access/IAM work. Lessons 017–022 are now learner-confirmed complete. Use `ashvin-admin` for normal AWS CLI exercises; use `ashvin-cli` only to refresh the browser login when required.
