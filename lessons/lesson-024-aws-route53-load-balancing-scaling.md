@@ -1,6 +1,6 @@
 # Lesson 024 — AWS application delivery: Route 53, load balancing and scaling
 
-> **Status:** Delivered; learner completion pending.
+ > **Status:** Completed by learner confirmation (2026-12-21).
 > **Duration:** 30 minutes
 > **Domain:** AWS application delivery, resilience and operations
 > **Assumptions:** AWS CLI v2; PowerShell 5.1+ on Windows; Bash on Linux. Read-only inspection only. No resources created or modified.
@@ -202,7 +202,9 @@ For a senior engineer, explain the full request path and the health signals at e
 
 ## Completion checkpoint
 
-Report **Lesson 024 completed** when you have:
+**Completion record (2026-12-21):** Learner reports completion. Live inventory returned no load balancers, target groups or Auto Scaling Groups in `us-east-2`. No AWS resources were created or modified. Because the account contained no application-delivery resources, live target-health and scaling-event operations could not be practised; these must be taught with a realistic simulation in a future lesson.
+
+
 
 - [ ] Drawn the Route 53 → load balancer → target group → application path.
 - [ ] Run read-only load balancer and target-group inventory, or recorded that no resources/permissions were available.
