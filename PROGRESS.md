@@ -97,6 +97,10 @@ Lesson delivered; learner has not yet reported execution. Planned work is read-o
 | 033 | Terraform plan review and local drift/change detection | Delivered in chat; GitHub files published (2026-12-15); completion pending |
 | 034 | Docker runtime hardening | Delivered and published (2026-12-16); completion pending |
 | 035 | Kubernetes startup, liveness and readiness probes | Delivered and published (2026-12-17); completion pending |
+| 036 | Windows service incident triage | Delivered and published (2026-12-18); completion pending |
+| 037 | Linux systemd service sandboxing | Delivered and published (2026-12-19); completion pending |
+| 038 | DNS incident triage | Delivered and published (2026-12-20); completion pending |
+| 039 | Jenkins Scripted Pipeline: controlled failure, cleanup and safe retries | Delivered and published (2026-12-21); completion pending |
 
 ## Lessons 023–024 — restored to the repository
 
@@ -179,3 +183,10 @@ These lessons were previously delivered in chat under conflicting numbers. They 
 - Delivered and published `lessons/lesson-038-dns-incident-triage.md`; learner completion pending.
 - Cross-platform Windows PowerShell and Linux `dig` workflow: inspect resolver configuration, query common record types, compare configured and public recursive resolvers, inspect client cache evidence where supported, and classify DNS response codes.
 - Read-only public test-domain queries only; no cache flush, resolver reconfiguration, scanning or production changes.
+
+
+## Lesson 039 — Jenkins Scripted Pipeline failure handling (2026-12-21)
+
+- Published `lessons/lesson-039-jenkins-scripted-pipeline-failure-handling.md` and added the numbered curriculum link to README.
+- Focus: Scripted Pipeline `node`/workspace semantics, cross-platform `sh`/`bat`, controlled failure, `try/catch/finally`, rethrowing exceptions, bounded `retry` and `timeout`.
+- Disposable test job only; no deployment, credentials or external target. Learner execution and completion remain pending.
