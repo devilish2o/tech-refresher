@@ -6,6 +6,38 @@
 
 > <small>**Key terms (quick reference):** IAM (Identity and Access Management); Identity Center (central AWS workforce access); trust policy (who may assume a role); permissions policy (actions a role may perform); role (temporary permissions assumed by a user/service); MFA (Multi-Factor Authentication); SCP (Service Control Policy); KMS (Key Management Service); ARN (Amazon Resource Name).</small>
 
+## AWS account and CLI profile — read before running commands
+
+Use the existing **AWS learning account**, never an employer or production account.
+
+Your local AWS CLI profiles are already configured:
+
+- `ashvin-cli` is the browser-authenticated source identity (IAM user). Use it only to refresh the login when needed.
+- `ashvin-admin` is the working profile. It automatically assumes the existing `AccountFullAccessRole` through `ashvin-cli`. **Use this profile for the AWS commands in this lesson.**
+- The AWS Region for this learning environment is `us-east-2`.
+
+You do not need to sign in again at the start of every lesson. If the browser login has expired, refresh it:
+
+**Windows PowerShell**
+```powershell
+aws login --profile ashvin-cli --region us-east-2
+$env:AWS_PROFILE = "ashvin-admin"
+$env:AWS_DEFAULT_REGION = "us-east-2"
+aws sts get-caller-identity
+```
+
+**Linux Bash**
+```bash
+aws login --profile ashvin-cli --region us-east-2
+export AWS_PROFILE=ashvin-admin
+export AWS_DEFAULT_REGION=us-east-2
+aws sts get-caller-identity
+```
+
+If the login is still valid, skip `aws login` and set the working profile/Region, then run the identity check. The returned ARN should identify an assumed-role session for `AccountFullAccessRole`, not the source IAM user. If the identity check fails, stop and resolve authentication before continuing.
+
+Setting `AWS_PROFILE` means subsequent AWS CLI commands automatically use `ashvin-admin`; you do not have to add `--profile` to every command. A permissions error can still occur because organisation SCPs or other policy controls may restrict an action. Never paste account IDs, ARNs, session IDs, credentials, MFA codes or private configuration into GitHub or chat.
+
 ## Objective
 
 Be able to explain and safely inspect how a person or workload gets AWS access, distinguish **who may assume a role** from **what that role may do**, and test a proposed permission policy before attaching it.
