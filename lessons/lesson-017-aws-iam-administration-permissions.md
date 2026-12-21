@@ -295,3 +295,23 @@ Think of an AWS role as a secure room:
 - A **permission boundary** and an **SCP** are extra safety rails: even if your room pass says “yes”, they can still limit you.
 - An **explicit Deny** is a big red stop sign. An **implicit Deny** means nobody gave you a “yes”.
 - The simulator checks the paper rules without actually starting or stopping a real server.
+
+
+
+## Account-specific CLI access observations — 2026-12-21
+
+Before continuing the IAM policy/trust exercises, the learner established and validated a working two-stage AWS CLI identity path:
+
+- Existing IAM source user: `ashvin-cli`; browser authentication through AWS CLI v2 `aws login` succeeded.
+- Source profile identity: `aws sts get-caller-identity --profile ashvin-cli` returned the expected IAM user identity.
+- The profile uses the CLI login credential provider; `aws configure list` reported credential type `login`. No `~/.aws/credentials` file or long-term access key was created.
+- Region and output were explicitly set to `us-east-2` and `json`.
+- Direct `aws sts assume-role` into the existing `AccountFullAccessRole` succeeded.
+- A separate local CLI profile, `ashvin-admin`, was configured with `role_arn`, `source_profile = ashvin-cli`, a role session name, Region and output format.
+- `aws sts get-caller-identity --profile ashvin-admin` returned the expected assumed-role identity; the same command with `--profile ashvin-cli` continued to return the source IAM user identity.
+- Read-only `iam:ListAttachedUserPolicies` was denied because no identity-based policy allowed that action. Record this as an observed permission boundary, not an authentication failure.
+- The existing `default` profile still references a root login session and was not changed.
+
+**Terminology:** `ashvin-cli` is an IAM user; `ashvin-admin` is only a local CLI profile; `AccountFullAccessRole` is the AWS IAM role. No IAM identities, roles, policies or cloud resources were created or modified in this follow-up. Do not publish account IDs, ARNs, UserIds, credential material or personal identifiers.
+
+Lesson 017 remains in progress. This verified access-path work is supporting evidence, not completion of the separate policy-inspection and policy-simulation exercises.
