@@ -2,7 +2,7 @@
 
 **Duration:** 30 minutes  
 **Domain:** AWS infrastructure / storage / resilience  
-**Status:** Delivered; learner completion pending  
+**Status:** Completed by learner confirmation (2026-12-21)  
 **Assumptions:** AWS CLI v2, PowerShell 5.1+ or Bash; example Region `us-east-2`. Read-only inspection only; no resources created or modified.
 
 > <small>**Key terms (quick reference):** S3 (Simple Storage Service, object storage); EBS (Elastic Block Store, EC2 block volumes); EFS (Elastic File System, shared managed file storage); NFS (Network File System protocol); AZ (Availability Zone); RTO (Recovery Time Objective, target restore time); RPO (Recovery Point Objective, acceptable data-loss interval); snapshot (point-in-time storage backup).</small>
@@ -185,6 +185,6 @@ Explain storage selection using access semantics, latency, durability, recovery 
 
 ## Completion checkpoint
 
-Report Lesson 023 completed after inspecting S3 protection, EBS volumes/snapshots and EFS/mount targets (or documenting no resources/access), working through the scenarios and completing the self-check.
+**Completion record (2026-12-21):** Learner completed the read-only inventory. No S3 buckets, EBS volumes, owned EBS snapshots or EFS file systems were present in `us-east-2`; therefore, individual bucket protection settings and EFS mount targets were not applicable. The learner correctly answered all five knowledge-check questions (5/5). No AWS resources were created or modified.
 
 **Safety:** Read-only CLI inspection only. Never paste account-specific output, bucket names, ARNs or private configuration into public Git.
