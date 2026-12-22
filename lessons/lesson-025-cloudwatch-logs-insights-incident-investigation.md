@@ -174,8 +174,8 @@ Expected: 429 = 1, 503 = 2, 504 = 1.
 **4. Trend latency by minute**
 ```sql
 filter service = "payment-api"
-| stats avg(latencyMs) as avgLatency, max(latencyMs) as peakLatency by bin(1m)
-| sort @timestamp asc
+| stats avg(latencyMs) as avgLatency, max(latencyMs) as peakLatency by bin(1m) as minute
+| sort minute asc
 ```
 Expected: the highest one-minute peak is 3100 ms in the 13:03 bucket. In the console, select the correct absolute time range; `bin(1m)` groups events but does not select the time range.
 
