@@ -3,21 +3,21 @@
 **Duration:** 30 minutes  
 **Domain:** AWS observability / incident response / log analytics  
 **Status:** Delivered; learner completion pending  
-**Assumptions:** Current CloudWatch Logs Insights Query Language (Logs Insights QL), AWS CLI v2. Use a synthetic dataset or an authorised non-production log group. No resources are created or modified.
+**Assumptions:** Python 3.10+ for the reproducible local lab; current CloudWatch Logs Insights Query Language (Logs Insights QL) for optional AWS query mapping. The core exercise runs locally against synthetic records. No AWS resources or charges are required.
 
-> <small>**Key terms (quick reference):** CloudWatch (AWS monitoring/logging service); Logs Insights (query engine for log events); API (Application Programming Interface); HTTP status (response code for a web request); latency (response time); synthetic data (invented test records); incident triage (structured evidence gathering to locate failure).</small>
+> **Key terms:** CloudWatch is AWS's monitoring and logging service. Logs Insights is its interactive log-query engine. A correlation/request ID follows one request across components. Latency is response time. Synthetic records are invented test data.
 
 ## AWS account and CLI profile — read before running commands
 
 Use the existing **AWS learning account**, never an employer or production account.
 
-Your local AWS CLI profiles are already configured:
+- `ashvin-cli` is the browser-authenticated source identity (IAM user); use it only to refresh login when required.
+- `ashvin-admin` is the working AWS CLI profile; it assumes the existing `AccountFullAccessRole` through `ashvin-cli`.
+- Learning Region: `us-east-2`.
 
-- `ashvin-cli` is the browser-authenticated source identity (IAM user). Use it only to refresh the login when needed.
-- `ashvin-admin` is the working profile. It automatically assumes the existing `AccountFullAccessRole` through `ashvin-cli`. **Use this profile for the AWS commands in this lesson.**
-- The AWS Region for this learning environment is `us-east-2`.
+The main exercise is local and does not require AWS authentication. If you optionally query an authorised non-production CloudWatch log group, use the AWS console in the learning account or the `ashvin-admin` CLI profile. Do not use `default` or `ashvin-cli` for administration commands.
 
-You do not need to sign in again at the start of every lesson. If the browser login has expired, refresh it:
+If browser login has expired:
 
 **Windows PowerShell**
 ```powershell
@@ -35,137 +35,182 @@ export AWS_DEFAULT_REGION=us-east-2
 aws sts get-caller-identity
 ```
 
-If the login is still valid, skip `aws login` and set the working profile/Region, then run the identity check. The returned ARN should identify an assumed-role session for `AccountFullAccessRole`, not the source IAM user. If the identity check fails, stop and resolve authentication before continuing.
-
-Setting `AWS_PROFILE` means subsequent AWS CLI commands automatically use `ashvin-admin`; you do not have to add `--profile` to every command. A permissions error can still occur because organisation SCPs or other policy controls may restrict an action. Never paste account IDs, ARNs, session IDs, credentials, MFA codes or private configuration into GitHub or chat.
+The identity check should show an assumed-role session for `AccountFullAccessRole`. If authentication fails, stop; the local lab can still be completed without AWS. Never paste account IDs, ARNs, session identifiers, credentials, MFA codes or private configuration into GitHub or chat.
 
 ## Objective
 
-Use Logs Insights QL to find application errors, rank slow requests, aggregate failure counts and construct a concise incident timeline. Practise separating observed symptoms from proven root cause and keeping queries scoped to reduce scan cost.
+Investigate a short payment API incident using reproducible synthetic JSON logs, then translate the same investigation into Logs Insights QL. Separate symptoms from root cause, preserve correlation IDs and produce an evidence-based incident summary.
 
-## Exact skills
+## Exact items to learn and practise
 
-- `fields`, `filter`, `sort`, `limit`, `stats` and `bin()` in Logs Insights QL.
-- Filter by service, severity, status and request/correlation ID.
-- Aggregate error counts and latency by time interval.
-- Narrow log groups and time windows; understand scanned-data costs.
-- Correlate application logs with metrics, deployment events and audit trails.
+- Filter error and slow-request events without losing timestamps or request IDs.
+- Aggregate failures by HTTP status and latency by time bucket.
+- Map local analysis to Logs Insights QL: `fields`, `filter`, `sort`, `limit`, `stats` and `bin()`.
+- State what evidence proves, suggests and leaves unknown.
+- Scope real CloudWatch queries to the smallest relevant log group and time window.
 
 ## For Dummies 🧸
 
-Think of application logs as the event diary of a service. Each entry tells you what happened, when it happened and often which request was involved. CloudWatch Logs Insights is a search/reporting tool for those diaries:
-- fields chooses which details to display.
-- filter keeps only entries matching a condition, such as errors.
-- sort orders entries, for example newest first.
-- limit restricts how many entries you see.
-- stats groups entries and calculates totals or averages.
-- bin(1m) groups events into one-minute time buckets.
+Think of logs as the service's event diary. Each line says what happened, when it happened and often which request was involved.
 
-A request ID is like a tracking number that helps follow one request across services. Logs show evidence, not necessarily root cause. A 504 tells you a request timed out; it does not prove which service caused the delay. Compare logs with metrics, deployment history and downstream evidence. Narrow the time range and log groups to avoid scanning unnecessary data.
+- `filter` keeps only the events you want.
+- `sort` orders matching events.
+- `limit` caps displayed rows.
+- `stats` calculates totals or averages.
+- `bin(1m)` groups events into one-minute buckets.
+- A request ID is a tracking number. Search for it in gateway, application and dependency logs to follow one transaction.
+
+A 504 means a gateway or proxy timed out; it does not prove which component was slow. Logs are evidence, not an automatic root-cause verdict.
 
 ## Timed plan
 
 | Time | Activity |
 |---:|---|
-| 0–5 min | Review incident log investigation approach |
-| 5–10 min | Inspect synthetic JSON log records |
-| 10–18 min | Query errors and slow requests |
-| 18–23 min | Aggregate status and latency |
-| 23–27 min | Write an evidence-based incident summary |
-| 27–30 min | Self-check and checkpoint |
+| 0–4 min | Review the incident and evidence boundaries |
+| 4–12 min | Run the local synthetic-log analysis |
+| 12–20 min | Translate the analysis into Logs Insights QL |
+| 20–26 min | Write the incident summary and correlation plan |
+| 26–30 min | Self-check and checkpoint |
 
 ## Official documentation
 
-1. [CloudWatch Logs Insights query syntax](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax.html) — fields, filter, parse, sort, stats and query syntax.
-2. [CloudWatch Logs Insights sample queries](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-examples.html) — practical application, latency and network investigation examples.
+1. [CloudWatch Logs Insights query syntax](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax.html) — operators and query language.
+2. [CloudWatch Logs Insights sample queries](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-examples.html) — application and operational examples.
 
-## Practical exercise — investigate a synthetic payment API incident
+## Exercise A — run a deterministic local incident analysis (8 minutes)
 
-No AWS billable resources are required. The records below are a small illustrative dataset. In the CloudWatch console, Logs Insights queries run against real selected log groups; use an authorised test group if available. Otherwise reason through the sample and practise the query syntax.
+This replaces an empty-account inventory with a dataset that always produces meaningful results. It uses only Python's standard library.
 
-### Synthetic records
+Create `lesson025.py`:
 
-```json
-{"timestamp":"2026-12-08T13:00:00Z","level":"INFO","service":"payment-api","requestId":"r-101","status":200,"latencyMs":85}
-{"timestamp":"2026-12-08T13:01:00Z","level":"ERROR","service":"payment-api","requestId":"r-102","status":503,"latencyMs":1200}
-{"timestamp":"2026-12-08T13:02:00Z","level":"ERROR","service":"payment-api","requestId":"r-103","status":503,"latencyMs":1850}
-{"timestamp":"2026-12-08T13:03:00Z","level":"WARN","service":"payment-api","requestId":"r-104","status":504,"latencyMs":3100}
-{"timestamp":"2026-12-08T13:04:00Z","level":"INFO","service":"payment-api","requestId":"r-105","status":200,"latencyMs":95}
+```python
+from collections import Counter
+from datetime import datetime
+
+events = [
+    {"timestamp": "2026-12-22T13:00:00Z", "level": "INFO",  "service": "payment-api", "requestId": "r-201", "status": 200, "latencyMs": 85,   "message": "payment accepted"},
+    {"timestamp": "2026-12-22T13:01:00Z", "level": "ERROR", "service": "payment-api", "requestId": "r-202", "status": 503, "latencyMs": 1200, "message": "inventory dependency timeout"},
+    {"timestamp": "2026-12-22T13:02:00Z", "level": "ERROR", "service": "payment-api", "requestId": "r-203", "status": 503, "latencyMs": 1850, "message": "inventory dependency timeout"},
+    {"timestamp": "2026-12-22T13:03:00Z", "level": "WARN",  "service": "payment-api", "requestId": "r-204", "status": 504, "latencyMs": 3100, "message": "gateway timeout"},
+    {"timestamp": "2026-12-22T13:04:00Z", "level": "INFO",  "service": "payment-api", "requestId": "r-205", "status": 200, "latencyMs": 95,   "message": "payment accepted"},
+    {"timestamp": "2026-12-22T13:05:00Z", "level": "WARN",  "service": "payment-api", "requestId": "r-206", "status": 429, "latencyMs": 450,  "message": "rate limit applied"},
+]
+
+print("ERROR EVENTS")
+for e in events:
+    if e["level"] == "ERROR":
+        print(e["timestamp"], e["requestId"], e["status"], e["latencyMs"], e["message"])
+
+print("\nSLOW REQUESTS (> 1000 ms)")
+for e in sorted((x for x in events if x["latencyMs"] > 1000),
+                key=lambda x: x["latencyMs"], reverse=True):
+    print(e["requestId"], e["status"], e["latencyMs"])
+
+print("\nFAILURES BY HTTP STATUS (status >= 400)")
+counts = Counter(str(e["status"]) for e in events if e["status"] >= 400)
+for status, count in sorted(counts.items()):
+    print(f"{status}: {count}")
+
+print("\nAVERAGE LATENCY BY MINUTE")
+buckets = {}
+for e in events:
+    minute = datetime.fromisoformat(e["timestamp"].replace("Z", "+00:00")).strftime("%H:%M")
+    buckets.setdefault(minute, []).append(e["latencyMs"])
+for minute, values in sorted(buckets.items()):
+    print(f"{minute}: avg={sum(values) / len(values):.0f} ms, peak={max(values)} ms")
 ```
 
-### A. Find recent errors (5 min)
+Run:
 
+**Windows PowerShell**
+```powershell
+python .\lesson025.py
+```
+
+**Linux Bash**
+```bash
+python3 ./lesson025.py
+```
+
+Expected key results:
+
+- ERROR events: `r-202` and `r-203`, both HTTP 503.
+- Slow requests: `r-204` (3100 ms), `r-203` (1850 ms), `r-202` (1200 ms).
+- Failures: 429 = 1, 503 = 2, 504 = 1.
+- Peak latency: 3100 ms at 13:03.
+
+If output differs, check that the code was copied completely and that you ran the intended file. No AWS resources are involved.
+
+## Exercise B — translate the investigation to Logs Insights QL (8 minutes)
+
+These queries are for an authorised CloudWatch log group whose events expose the fields shown above. They are query examples; the local Python exercise is the executable lab and does not require a CloudWatch log group.
+
+**1. Show application errors**
 ```sql
-fields @timestamp, service, requestId, status, latencyMs, @message
-| filter level = "ERROR"
-| sort @timestamp desc
+fields @timestamp, service, requestId, status, latencyMs, message
+| filter service = "payment-api" and level = "ERROR"
+| sort @timestamp asc
 | limit 20
 ```
+Expected: two records, `r-202` and `r-203`.
 
-Expected: two ERROR records, both HTTP 503.
-
-### B. Find slow requests (3 min)
-
+**2. Rank slow requests**
 ```sql
 fields @timestamp, requestId, status, latencyMs
-| filter latencyMs > 1000
+| filter service = "payment-api" and latencyMs > 1000
 | sort latencyMs desc
 | limit 20
 ```
+Expected order: `r-204`, `r-203`, `r-202`.
 
-Expected: r-104 is the slowest at 3100 ms and returned 504; r-103 is next at 1850 ms.
-
-### C. Aggregate failures by status (5 min)
-
+**3. Count failures by status**
 ```sql
-filter level = "ERROR"
-| stats count(*) as errorCount by status
-| sort errorCount desc
+filter service = "payment-api" and status >= 400
+| stats count(*) as failures by status
+| sort status asc
 ```
+Expected: 429 = 1, 503 = 2, 504 = 1.
 
-Expected: status 503 has errorCount 2.
-
-### D. Trend latency by minute (5 min)
-
+**4. Trend latency by minute**
 ```sql
 filter service = "payment-api"
 | stats avg(latencyMs) as avgLatency, max(latencyMs) as peakLatency by bin(1m)
 | sort @timestamp asc
 ```
+Expected: the highest one-minute peak is 3100 ms in the 13:03 bucket. In the console, select the correct absolute time range; `bin(1m)` groups events but does not select the time range.
 
-For actual Logs Insights results, use the returned time-bin field for ordering if needed; the time range in the console is part of the query context. Expected takeaway from the sample: latency peaks at the 13:03 record. If the log format does not automatically discover fields, use `parse` or ensure JSON is ingested as structured logs.
+If JSON fields are not discovered automatically in a real log group, inspect the event format and use `parse` or structured JSON ingestion rather than assuming these field names exist.
 
-### E. Incident interpretation (5 min)
+## Exercise C — write an evidence-based incident note (6 minutes)
 
-Write a short incident note answering:
+Write 4–6 lines answering:
 
-- What failed, and during which time window?
-- Which request IDs should be correlated across services?
-- What evidence should be requested from downstream dependencies, metrics and deployment history?
-- What can these five records not establish?
+1. What symptoms occurred, and in what time window?
+2. Which request IDs should be correlated across the gateway, payment API and inventory dependency?
+3. What evidence would you request from dependency metrics, deployment history and network telemetry?
+4. What is not proven by this dataset?
 
-Expected interpretation: two 503 errors and a 504 coincide with elevated latency. This suggests a brief service/dependency problem, but the sample alone does not prove root cause. Correlate request IDs with upstream/downstream logs, metrics, deployment events and relevant CloudTrail changes.
+A sound interpretation: between 13:01 and 13:03, the payment API recorded two 503 errors and one 504 alongside elevated latency. The two 503 messages point toward an inventory dependency timeout, but the sample does not prove whether the dependency, network, connection pool or application caused it. Correlate `r-202`, `r-203` and `r-204` with upstream/downstream logs and independent metrics before assigning root cause.
 
 ## Production / interview relevance
 
-Logs Insights helps investigate high-volume logs without manually opening individual streams. Senior practice is to scope queries, preserve timestamps/request IDs, correlate independent evidence and state uncertainty accurately. Avoid scanning every log group over long periods by default; query cost depends on data scanned.
+Logs Insights reduces large event streams to a time-bounded incident narrative. Senior-level practice is to scope queries, retain correlation IDs, distinguish correlation from causation, and state uncertainty explicitly. Broad time ranges and many log groups increase scanned data and can increase query cost.
 
 ## Quick self-check
 
 1. Which operator filters events? **`filter`**
 2. Which operator aggregates counts and averages? **`stats`**
-3. What does `sort @timestamp desc | limit 20` return? **The 20 newest matching events.**
-4. Does a 504 alone prove the application itself is defective? **No; it may indicate an upstream timeout or dependency issue.**
-5. Should a broad query scan all log groups for a year by default? **No; scope log groups and time range first.**
+3. Which request is slowest? **`r-204`, at 3100 ms.**
+4. Does HTTP 504 alone prove the payment API is the root cause? **No.**
+5. Why preserve request IDs? **To correlate the same transaction across service boundaries.**
 
 ## Completion checkpoint
 
-Report **Lesson 025 completed** when you have:
+Report Lesson 025 complete when you have:
 
-- [ ] Worked through the synthetic incident records.
-- [ ] Written the error and slow-request queries.
-- [ ] Aggregated errors by status and latency by time.
-- [ ] Written an evidence-based incident summary.
-- [ ] Completed the self-check.
+- [ ] Run `lesson025.py` and obtained the expected counts and slow-request order.
+- [ ] Reviewed or written all four Logs Insights QL queries.
+- [ ] Written a 4–6 line incident summary that distinguishes evidence from hypothesis.
+- [ ] Answered the five self-check questions.
 
-**Safety:** Use synthetic data or authorised non-production logs. Never publish customer data, request identifiers, account-specific log output or sensitive configuration in Git.
+No need to access AWS or create a log group. Do not paste real customer logs, account-specific output, request IDs or sensitive configuration into public GitHub or chat.
