@@ -219,3 +219,11 @@ These lessons were previously delivered in chat under conflicting numbers. They 
 - Public documentation omits account IDs, ARNs, UserIds, credential suffixes, tokens and MFA codes.
 
 **Historical note:** the profile workflow above was established during the AWS access/IAM work. Lessons 017–022 are now learner-confirmed complete. Use `ashvin-admin` for normal AWS CLI exercises; use `ashvin-cli` only to refresh the browser login when required.
+
+## Lesson 025 — AWS CloudWatch Logs Insights (2026-12-22)
+
+- Refreshed and redelivered the lesson around a deterministic local Python incident simulation so the exercise produces meaningful results even when the learning AWS account has no CloudWatch log groups.
+- Added four Logs Insights QL equivalents: error filtering, slow-request ranking, status aggregation and minute-level latency trend.
+- Validated expected sample findings: two HTTP 503 errors, one 504, one 429, and a maximum latency of 3100 ms for request r-204.
+- No AWS resources or charges are required. Optional real-log queries must use authorised non-production data and a narrow time range.
+- Lesson 025 remains delivered; learner completion is pending. Lesson 026 remains the next lesson after the checkpoint is reported.
