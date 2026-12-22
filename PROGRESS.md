@@ -13,7 +13,7 @@ Update this file after each session. Keep entries brief and record concrete evid
 - Lesson 013: delivered (2026-11-24); completion checkpoint pending.
 - Lesson 014: delivered (2026-11-25); completion checkpoint pending. AWS supplementary lesson: IAM policy evaluation; supports AWS course Lesson 017.
 - Lesson 015: delivered (2026-11-26); completion checkpoint pending. AWS supplementary lesson: CloudTrail triage; supports AWS course Lesson 025.
-- AWS infrastructure course: Lessons 016–024 completed by learner confirmation (Lessons 017–022 confirmed 2026-12-21; Lessons 023–024 confirmed 2026-12-21). Root-account MFA and IAM Identity Center MFA enforcement remain unverified follow-up security checks. Lesson 025 is next, but its lab format will be redesigned to use meaningful synthetic incident data rather than empty cloud inventories.
+- AWS infrastructure course: Lessons 016–024 completed by learner confirmation (Lessons 017–022 confirmed 2026-12-21; Lessons 023–024 confirmed 2026-12-21). Root-account MFA and IAM Identity Center MFA enforcement remain unverified follow-up security checks. Lesson 025 was refreshed and redelivered on 2026-12-22 with a reproducible local synthetic incident lab; learner checkpoint pending. Lesson 026 follows after Lesson 025.
 - Lessons 019–021 have been restored as numbered curriculum lessons (AWS IAM Identity Center SSO, Python subprocess automation and Terraform drift detection). All three are completed by learner confirmation (2026-12-21).
 
 ## Completed session — Lesson 016
