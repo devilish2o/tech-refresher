@@ -58,6 +58,7 @@ Core rotation: Jenkins and CI/CD; Java WAR builds with Maven/Ant; Python automat
 - [Lesson 037 — Linux systemd service sandboxing](lessons/lesson-037-linux-systemd-sandboxing.md) — harden a disposable unit with least-privilege execution controls and validate it offline using systemd-analyze.
 - [Lesson 038 — DNS incident triage: records, resolver path and cache](lessons/lesson-038-dns-incident-triage.md) — compare record types and recursive resolvers, inspect local cache evidence, and distinguish DNS failures from TCP/TLS/application faults using PowerShell and Linux tools.
 - [Lesson 039 — Jenkins Scripted Pipeline: controlled failure, cleanup and safe retries](lessons/lesson-039-jenkins-scripted-pipeline-failure-handling.md) — use Groovy try/catch/finally, preserve failed build status, and constrain retries with timeouts.
+- [Lesson 040 — Docker: multi-stage build and runtime verification](lessons/lesson-040-docker-multistage-runtime-verification.md) — build a disposable Python HTTP service, verify non-root execution and health, inspect runtime settings, and clean up locally.
 
 **Observability added to the rotation:** Grafana (dashboards, Prometheus/PromQL, alerting and SLI/SLO views), OpenTelemetry (instrumentation, traces/metrics/logs, OTLP, Collector pipelines, context propagation and sampling), plus integrated service-instrumentation-to-dashboard troubleshooting labs.
 
