@@ -227,3 +227,10 @@ These lessons were previously delivered in chat under conflicting numbers. They 
 - Validated expected sample findings: two HTTP 503 errors, one 504, one 429, and a maximum latency of 3100 ms for request r-204.
 - No AWS resources or charges are required. Optional real-log queries must use authorised non-production data and a narrow time range.
 - Lesson 025 remains delivered; learner completion is pending. Lesson 026 remains the next lesson after the checkpoint is reported.
+
+
+## Lesson 040 — Docker multi-stage build and runtime verification (2026-12-24)
+
+- Delivered and published lessons/lesson-040-docker-multistage-runtime-verification.md; README curriculum link added.
+- 30-minute local-only lab: multi-stage Python 3.12 image, .dockerignore, non-root UID 10001, loopback-only port mapping, Docker health check, runtime inspection and cleanup.
+- No AWS account, credentials, cloud resources or registry login required; no cloud charges. Learner execution and completion remain pending.
