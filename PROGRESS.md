@@ -100,6 +100,8 @@ The learner confirms Lessons 017, 018, 019, 020, 021 and 022 are completed. Upda
 | 038 | DNS incident triage | Delivered and published (2026-12-20); completion pending |
 | 039 | Jenkins Scripted Pipeline: controlled failure, cleanup and safe retries | Delivered and published (2026-12-21); completion pending |
 
+| 041 | Linux: systemd journal incident triage | Delivered and published (2026-12-25); completion pending |
+
 ## Lessons 023–024 — restored to the repository
 
 - Lesson 023 storage lesson file created on 2026-12-09 and linked in README; delivered, learner completion pending.
