@@ -101,6 +101,7 @@ The learner confirms Lessons 017, 018, 019, 020, 021 and 022 are completed. Upda
 | 039 | Jenkins Scripted Pipeline: controlled failure, cleanup and safe retries | Delivered and published (2026-12-21); completion pending |
 
 | 041 | Linux: systemd journal incident triage | Delivered and published (2026-12-25); completion pending |
+| 042 | Maven: build, verify and safely promote a Java WAR | Delivered and published (2026-12-26); Java 21 WAR build, archive inspection, checksum verification, local TEST promotion and rollback simulation; completion pending |
 
 ## Lessons 023–024 — restored to the repository
 
@@ -230,6 +231,13 @@ These lessons were previously delivered in chat under conflicting numbers. They 
 - No AWS resources or charges are required. Optional real-log queries must use authorised non-production data and a narrow time range.
 - Lesson 025 remains delivered; learner completion is pending. Lesson 026 remains the next lesson after the checkpoint is reported.
 
+
+## Lesson 042 — Maven WAR build and release promotion (2026-12-26)
+
+- Published `lessons/lesson-042-maven-war-release-promotion.md` and added the numbered README curriculum entry.
+- 30-minute local-only lab: Java 21, Maven WAR packaging, pinned Maven WAR Plugin 3.5.1, archive inspection, SHA-256 verification, immutable release copies, TEST promotion simulation and rollback.
+- Environment-specific configuration remains outside the WAR. No application server, Jenkins server, AWS account or production system is required. No cloud charges.
+- Learner execution and completion remain pending; do not mark complete until the build, checksum and rollback checkpoint is reported.
 
 ## Lesson 040 — Docker multi-stage build and runtime verification (2026-12-24)
 
