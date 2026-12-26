@@ -60,6 +60,7 @@ Core rotation: Jenkins and CI/CD; Java WAR builds with Maven/Ant; Python automat
 - [Lesson 039 — Jenkins Scripted Pipeline: controlled failure, cleanup and safe retries](lessons/lesson-039-jenkins-scripted-pipeline-failure-handling.md) — use Groovy try/catch/finally, preserve failed build status, and constrain retries with timeouts.
 - [Lesson 040 — Docker: multi-stage build and runtime verification](lessons/lesson-040-docker-multistage-runtime-verification.md) — build a disposable Python HTTP service, verify non-root execution and health, inspect runtime settings, and clean up locally.
 - [Lesson 041 — Linux: systemd journal incident triage](lessons/lesson-041-linux-journalctl-incident-triage.md) — scope journal evidence by unit, boot, time and priority; inspect structured fields; assess retention without changing services.
+- [Lesson 042 — Maven: build, verify and safely promote a Java WAR](lessons/lesson-042-maven-war-release-promotion.md) — build a Java 21 WAR, inspect archive contents and SHA-256, promote immutable artifacts to a local TEST simulation, and practise rollback while keeping environment configuration external.
 
 **Observability added to the rotation:** Grafana (dashboards, Prometheus/PromQL, alerting and SLI/SLO views), OpenTelemetry (instrumentation, traces/metrics/logs, OTLP, Collector pipelines, context propagation and sampling), plus integrated service-instrumentation-to-dashboard troubleshooting labs.
 
