@@ -55,6 +55,8 @@ lesson-042/
 ├── pom.xml
 └── src/
     └── main/
+        ├── java/
+        │   └── ca/kairos/training/BuildInfo.java
         └── webapp/
             ├── index.html
             └── config/
@@ -84,6 +86,12 @@ lesson-042/
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.14.1</version>
+        <configuration><release>21</release></configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-war-plugin</artifactId>
         <version>3.5.1</version>
       </plugin>
@@ -91,6 +99,17 @@ lesson-042/
   </build>
 </project>
 ```
+
+**src/main/java/ca/kairos/training/BuildInfo.java**
+
+\`\`\`java
+package ca.kairos.training;
+
+public final class BuildInfo {
+    private BuildInfo() {}
+    public static String version() { return "1.0.0"; }
+}
+\`\`\`
 
 **src/main/webapp/index.html**
 
