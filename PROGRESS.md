@@ -244,3 +244,12 @@ These lessons were previously delivered in chat under conflicting numbers. They 
 - Delivered and published lessons/lesson-040-docker-multistage-runtime-verification.md; README curriculum link added.
 - 30-minute local-only lab: multi-stage Python 3.12 image, .dockerignore, non-root UID 10001, loopback-only port mapping, Docker health check, runtime inspection and cleanup.
 - No AWS account, credentials, cloud resources or registry login required; no cloud charges. Learner execution and completion remain pending.
+
+
+## Lesson 043 — Jenkins Declarative Pipeline: Maven WAR promotion (2026-12-27)
+
+- Published `lessons/lesson-043-jenkins-declarative-maven-promotion.md` and added the numbered README curriculum entry.
+- 30-minute lab: Declarative Pipeline-as-Code, configured JDK/Maven tools, bounded execution, Maven build/verification, WAR archiving and fingerprinting, checksum sanity check, time-limited TEST approval, and local workspace promotion.
+- Includes POSIX/Linux `sh` and Windows `bat`/`powershell` distinctions, tool-name prerequisites, restricted approver note, concurrency control, and artifact-only rollback simulation.
+- No AWS resources, cloud charges, production deployments or credentials required. Jenkins execution depends on an available training controller/agent; local Maven/static review is the fallback and must not be reported as a Jenkins run.
+- Learner execution and completion remain pending. Do not mark complete until the checkpoint is reported.
