@@ -253,3 +253,19 @@ These lessons were previously delivered in chat under conflicting numbers. They 
 - Includes POSIX/Linux `sh` and Windows `bat`/`powershell` distinctions, tool-name prerequisites, restricted approver note, concurrency control, and artifact-only rollback simulation.
 - No AWS resources, cloud charges, production deployments or credentials required. Jenkins execution depends on an available training controller/agent; local Maven/static review is the fallback and must not be reported as a Jenkins run.
 - Learner execution and completion remain pending. Do not mark complete until the checkpoint is reported.
+
+
+## Lesson 044 — Python resilient REST API health checker (2026-12-28)
+
+- Published `lessons/lesson-044-python-resilient-rest-health-checker.md` and added its numbered README curriculum entry.
+- 30-minute standard-library lab: loopback-only synthetic HTTP service; immediate success, transient 503 recovery, persistent 503 failure; bounded retries, request timeout, exponential backoff with jitter, JSON logs and process exit status.
+- No external network calls, credentials, AWS resources or cloud charges. Python 3.11+.
+- Expected overall exit code is 1 because the persistent-failure endpoint remains unhealthy; the other two scenarios succeed.
+- Learner execution and completion remain pending. Do not mark complete until results are reported.
+
+## Recent delivery status
+
+- Lesson 041 — Linux journal triage: delivered 2026-12-25; completion pending.
+- Lesson 042 — Maven WAR build and promotion: delivered 2026-12-26; completion pending.
+- Lesson 043 — Jenkins Declarative Pipeline WAR promotion: delivered 2026-12-27; completion pending.
+- Lesson 044 — Python resilient REST health checker: delivered 2026-12-28; completion pending.
