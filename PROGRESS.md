@@ -269,3 +269,16 @@ These lessons were previously delivered in chat under conflicting numbers. They 
 - Lesson 042 — Maven WAR build and promotion: delivered 2026-12-26; completion pending.
 - Lesson 043 — Jenkins Declarative Pipeline WAR promotion: delivered 2026-12-27; completion pending.
 - Lesson 044 — Python resilient REST health checker: delivered 2026-12-28; completion pending.
+
+
+## Lesson 045 — Windows service and Event Log incident triage (2026-12-29)
+
+- Delivered in chat: read-only PowerShell service inventory, dependency inspection, bounded System and Service Control Manager event queries, and local evidence export.
+- Learner execution and completion remain pending. The corresponding Markdown file was not present at the expected repository path during this run; the README entry is provisional and should not be treated as a verified file publication.
+
+## Lesson 046 — MATLAB/Octave robust telemetry anomaly detection (2026-12-30)
+
+- Published `lessons/lesson-046-matlab-octave-robust-telemetry-anomaly-detection.md` with a deterministic local telemetry exercise.
+- Implements a causal trailing median/MAD baseline, robust scale factor, threshold floor, comparison with trailing mean/standard deviation, parameter tuning and an assertion for the injected spike at sample 45.
+- Designed for GNU Octave 10+ or MATLAB R2022b+; no add-on toolbox, external dataset, AWS resource or cloud charge required.
+- Learner execution and completion remain pending. Do not mark complete until the checkpoint is reported.
