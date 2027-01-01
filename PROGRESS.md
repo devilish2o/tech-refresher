@@ -282,3 +282,16 @@ These lessons were previously delivered in chat under conflicting numbers. They 
 - Implements a causal trailing median/MAD baseline, robust scale factor, threshold floor, comparison with trailing mean/standard deviation, parameter tuning and an assertion for the injected spike at sample 45.
 - Designed for GNU Octave 10+ or MATLAB R2022b+; no add-on toolbox, external dataset, AWS resource or cloud charge required.
 - Learner execution and completion remain pending. Do not mark complete until the checkpoint is reported.
+
+## Lesson 047 — Kubernetes probes, resources and rollout recovery (2027-01-01)
+
+- Restored the delivered chat lesson as `lessons/lesson-047-kubernetes-probes-resources-rollout-recovery.md` and added its README entry.
+- 30-minute local kind/Minikube lab: two replicas, startup/readiness/liveness probes, CPU/memory requests and limits, deliberate nonexistent-image rollout, event diagnosis and `kubectl rollout undo`.
+- No production cluster or cloud resource. Learner execution and completion remain pending.
+
+## Lesson 048 — Git release provenance and artifact checksums (2027-01-01)
+
+- Published `lessons/lesson-048-git-release-provenance-annotated-tags-checksums.md` and added its README curriculum entry.
+- 30-minute isolated local Git lab: clean-tree/commit checks, annotated release tag inspection, peeled commit comparison, SHA-256 manifest, and push/fetch through a local bare remote.
+- Uses a synthetic repository identity and no hosted remote, credentials, signing key or cloud resources. Learner execution and completion remain pending.
+- Key release-safety rule: do not silently move a tag after publication; issue a corrected version and communicate the change.
